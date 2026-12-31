@@ -1,1696 +1,609 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="old-green">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RD5 Launcher — Скачать</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%237c3aed'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>R</text></svg>">
+<title>rd5 launcher</title>
+
+<!-- Favicon: встроенная SVG-копия логотипа -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='10' fill='%23000'/%3E%3Cg fill='%2300e640' shape-rendering='crispEdges'%3E%3Crect x='16' y='20' width='10' height='30'/%3E%3Crect x='16' y='20' width='20' height='10'/%3E%3Crect x='26' y='30' width='10' height='8'/%3E%3Crect x='46' y='18' width='10' height='32'/%3E%3Crect x='56' y='18' width='16' height='9'/%3E%3Crect x='72' y='27' width='10' height='16'/%3E%3Crect x='56' y='43' width='16' height='9'/%3E%3C/g%3E%3Cg shape-rendering='crispEdges'%3E%3Crect x='60' y='38' width='8' height='6' fill='%23d97706'/%3E%3Crect x='68' y='34' width='6' height='6' fill='%23f59e0b'/%3E%3C/g%3E%3Cg fill='%23c026d3'%3E%3Crect x='10' y='58' width='8' height='26' rx='2'/%3E%3Crect x='10' y='76' width='16' height='8' rx='2'/%3E%3Cpath d='M30 84 L37 58 H43 L50 84 H42 L41 76 H36 L35 84 Z'/%3E%3Crect x='54' y='64' width='8' height='20' rx='2'/%3E%3Crect x='66' y='64' width='8' height='20' rx='2'/%3E%3Crect x='54' y='76' width='20' height='8' rx='2'/%3E%3Crect x='78' y='64' width='8' height='20' rx='2'/%3E%3Crect x='86' y='64' width='8' height='12' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #000000;
+    --text: #ffffff;
+    --green: #00e640;
+    --blue: #4da6ff;
+    --cyan: #29b6f6;
+    --purple: #c026d3;
+    --muted: #888888;
+    --border: rgba(0, 230, 64, 0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
   body {
-    background: #0f0f17; color: #e0e0f0;
-    font-family: 'Segoe UI', -apple-system, system-ui, sans-serif;
-    min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
   }
-  .card {
-    background: #1a1a2e; border: 1px solid #2a2a45; border-radius: 20px;
-    padding: 44px 40px; max-width: 640px; width: 100%; text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(rgba(0, 230, 64, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 230, 64, 0.03) 1px, transparent 1px);
+    background-size: 42px 42px;
+    pointer-events: none;
+    z-index: 0;
   }
-  h1 {
-    font-size: 34px; font-weight: 800;
-    background: linear-gradient(135deg, #7c3aed, #a78bfa);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text; margin-bottom: 8px;
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 28px 60px;
   }
-  .version {
-    display: inline-block; padding: 4px 12px;
-    background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3);
-    border-radius: 999px; color: #a78bfa; font-size: 12px; font-weight: 600;
-    margin-bottom: 20px;
+
+  /* ===== ЛОГОТИП ===== */
+  .logo-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
   }
-  .subtitle {
-    color: #808090; font-size: 14px; line-height: 1.6; margin-bottom: 28px;
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 0 22px rgba(0, 230, 64, 0.25);
+    transition: transform 0.25s, box-shadow 0.25s;
   }
-  .btn-main {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 18px 40px; background: linear-gradient(135deg, #7c3aed, #8b5cf6);
-    color: #fff; border: none; border-radius: 14px;
-    font-size: 17px; font-weight: 700; cursor: pointer; transition: all 0.25s;
-    box-shadow: 0 8px 28px rgba(124,58,237,0.5); font-family: inherit; margin: 8px 4px;
+
+  .logo-badge:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 32px rgba(0, 230, 64, 0.45);
   }
-  .btn-main:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(124,58,237,0.7); }
-  .btn-main:disabled { opacity: 0.6; cursor: wait; transform: none; }
-  .btn-alt {
-    padding: 9px 16px; background: transparent; border: 1px solid #2a2a45;
-    color: #808090; border-radius: 10px; font-size: 12px; font-weight: 500;
-    cursor: pointer; transition: all 0.2s; font-family: inherit; margin: 5px 3px;
+
+  /* Верхняя панель с логотипом */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 34px;
   }
-  .btn-alt:hover { border-color: #7c3aed; color: #a78bfa; background: rgba(124,58,237,0.08); }
-  .files-list {
-    background: #0f0f17; border: 1px solid #2a2a45; border-radius: 12px;
-    padding: 12px 20px; margin: 22px 0; text-align: left;
+
+  .topbar .logo-badge {
+    width: 56px;
+    height: 56px;
   }
-  .file-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 9px 0; border-bottom: 1px solid #1a1a2e; font-size: 13px;
+
+  .topbar-text {
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
   }
-  .file-row:last-child { border-bottom: none; }
-  .file-name { color: #e0e0f0; font-family: 'Consolas', monospace; }
-  .file-desc { color: #808090; font-size: 11px; margin-top: 2px; }
-  .file-size { color: #808090; font-family: 'Consolas', monospace; font-size: 11px; }
-  .status {
-    margin-top: 14px; min-height: 22px; font-size: 13px; color: #22c55e;
+
+  /* ===== ГЛАВНЫЙ БЛОК ПО ЧЕРТЕЖУ ===== */
+  .hero {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+    min-height: 440px;
+    align-items: start;
   }
-  .status.error { color: #ef4444; }
-  .hint {
-    margin-top: 22px; padding-top: 18px; border-top: 1px solid #2a2a45;
-    color: #808090; font-size: 12px; line-height: 1.8;
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 420px;
   }
-  .hint code {
-    background: #0f0f17; padding: 2px 6px; border-radius: 4px;
-    color: #a78bfa; font-family: 'Consolas', monospace; font-size: 11px;
+
+  .credits {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.15;
   }
-  .hint strong { color: #e0e0f0; }
-  @media (max-width: 600px) {
-    .card { padding: 28px 20px; }
-    h1 { font-size: 26px; }
-    .btn-main { padding: 15px 26px; font-size: 15px; }
+
+  .credit-main {
+    color: var(--blue);
+    font-size: 1.9rem;
+    font-weight: 700;
+    font-style: italic;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    animation: fadeSlide 0.7s ease both;
+  }
+
+  .credit-name {
+    color: var(--cyan);
+    font-size: 1.7rem;
+    font-weight: 800;
+    font-style: italic;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    animation: fadeSlide 0.7s 0.1s ease both;
+  }
+
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--green);
+    color: #000;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 14px 44px;
+    border-radius: 18px;
+    width: fit-content;
+    box-shadow: 0 0 24px rgba(0, 230, 64, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    animation: fadeSlide 0.7s 0.2s ease both;
+  }
+
+  .download-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    background: #1aff55;
+    box-shadow: 0 0 38px rgba(0, 230, 64, 0.65);
+  }
+
+  .chain-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 74px;
+    height: 74px;
+    text-decoration: none;
+    transition: transform 0.3s;
+    animation: fadeSlide 0.7s 0.3s ease both;
+  }
+
+  .chain-link svg {
+    width: 100%;
+    height: 100%;
+    stroke: var(--green);
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 10px rgba(0, 230, 64, 0.45));
+    transition: filter 0.3s, transform 0.3s;
+  }
+
+  .chain-link:hover svg {
+    filter: drop-shadow(0 0 20px rgba(0, 230, 64, 0.9));
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  /* Правая колонка */
+  .hero-right {
+    padding-top: 4px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .brand-row .logo-badge {
+    width: 86px;
+    height: 86px;
+    flex-shrink: 0;
+  }
+
+  .launcher-title {
+    color: var(--green);
+    font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 24px rgba(0, 230, 64, 0.35);
+    animation: pulseGreen 3.5s ease-in-out infinite;
+  }
+
+  .launcher-subtitle {
+    color: #ffffff;
+    font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+    font-weight: 800;
+    margin-bottom: 24px;
+  }
+
+  .dependency-label {
+    color: #ffffff;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 500;
+    margin-bottom: 36px;
+  }
+
+  .commands {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: auto;
+  }
+
+  .command {
+    position: relative;
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+    font-weight: 700;
+    font-style: italic;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    cursor: pointer;
+    width: fit-content;
+    transition: color 0.2s, text-shadow 0.2s;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 0;
+  }
+
+  .command:hover {
+    color: var(--green);
+    text-shadow: 0 0 14px rgba(0, 230, 64, 0.55);
+  }
+
+  .command::after {
+    content: 'нажми, чтобы скопировать';
+    position: absolute;
+    left: 0;
+    bottom: -20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-style: normal;
+    font-weight: 400;
+    text-decoration: none;
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+
+  .command:hover::after { opacity: 1; }
+
+  .copied-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--green);
+    color: #000;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px 22px;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s;
+    z-index: 50;
+  }
+
+  .copied-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== ТЕМЫ И СКРИНШОТЫ ===== */
+  .themes-section {
+    margin-top: 84px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .section-head h2 {
+    color: var(--green);
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .theme-switcher {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .theme-pill {
+    background: transparent;
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+  }
+
+  .theme-pill:hover,
+  .theme-pill.active {
+    background: var(--green);
+    color: #000;
+    border-color: var(--green);
+    font-weight: 700;
+  }
+
+  .shots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+
+  .shot-card {
+    background: #070b07;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+
+  .shot-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+    box-shadow: 0 0 24px rgba(0, 230, 64, 0.18);
+  }
+
+  .shot-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    background: #020402;
+  }
+
+  .shot-caption {
+    padding: 12px 14px;
+    font-size: 0.88rem;
+    color: #b5b5b5;
+  }
+
+  .shot-caption strong { color: var(--green); }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-brand .logo-badge {
+    width: 32px;
+    height: 32px;
+    padding: 3px;
+    border-radius: 6px;
+  }
+
+  footer a {
+    color: var(--green);
+    text-decoration: none;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulseGreen {
+    0%, 100% { text-shadow: 0 0 20px rgba(0, 230, 64, 0.3); }
+    50% { text-shadow: 0 0 34px rgba(0, 230, 64, 0.65); }
+  }
+
+  @media (max-width: 820px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .hero-left {
+      min-height: auto;
+      gap: 28px;
+    }
+    .hero-right { min-height: 320px; }
+    .brand-row .logo-badge {
+      width: 68px;
+      height: 68px;
+    }
   }
 </style>
 </head>
 <body>
 
-<div class="card">
-  <h1>RD5 Launcher</h1>
-  <div class="version">v3.4 · Minecraft Java Edition</div>
+<div class="page">
 
-  <p class="subtitle">
-    <strong>Готовая сборка</strong> — аккаунты, сборки модов, Modrinth + CurseForge,
-    Steam &amp; Epic, консоль, настройки. Всё настроено, просто скачайте и запустите.
-  </p>
-
-  <button class="btn-main" onclick="downloadZip(this)" id="zipBtn">
-    ⬇  Скачать ZIP
-  </button>
-  <div>
-    <button class="btn-alt" onclick="downloadSingle('rd5_launcher.py')">rd5_launcher.py</button>
-    <button class="btn-alt" onclick="downloadSingle('README.md')">README.md</button>
-    <button class="btn-alt" onclick="downloadSingle('requirements.txt')">requirements.txt</button>
-    <button class="btn-alt" onclick="downloadSingle('zapysc.bat')">zapysc.bat</button>
-    <button class="btn-alt" onclick="viewCode()">👁 Показать код</button>
+  <!-- Верхняя панель с логотипом -->
+  <div class="topbar">
+    <div class="logo-badge">
+      <!-- Если в репозитории лежит logo.png — возьмётся он; иначе встроенный SVG -->
+      <img src="logo.png" alt="rd5 launcher logo" class="logo-img"
+           onerror="this.outerHTML='<svg viewBox=&quot;0 0 100 100&quot; class=&quot;logo-img&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;><rect width=&quot;100&quot; height=&quot;100&quot; rx=&quot;10&quot; fill=&quot;#000&quot;/><g fill=&quot;#00e640&quot; shape-rendering=&quot;crispEdges&quot;><rect x=&quot;16&quot; y=&quot;20&quot; width=&quot;10&quot; height=&quot;30&quot;/><rect x=&quot;16&quot; y=&quot;20&quot; width=&quot;20&quot; height=&quot;10&quot;/><rect x=&quot;26&quot; y=&quot;30&quot; width=&quot;10&quot; height=&quot;8&quot;/><rect x=&quot;46&quot; y=&quot;18&quot; width=&quot;10&quot; height=&quot;32&quot;/><rect x=&quot;56&quot; y=&quot;18&quot; width=&quot;16&quot; height=&quot;9&quot;/><rect x=&quot;72&quot; y=&quot;27&quot; width=&quot;10&quot; height=&quot;16&quot;/><rect x=&quot;56&quot; y=&quot;43&quot; width=&quot;16&quot; height=&quot;9&quot;/></g><g shape-rendering=&quot;crispEdges&quot;><rect x=&quot;60&quot; y=&quot;38&quot; width=&quot;8&quot; height=&quot;6&quot; fill=&quot;#d97706&quot;/><rect x=&quot;68&quot; y=&quot;34&quot; width=&quot;6&quot; height=&quot;6&quot; fill=&quot;#f59e0b&quot;/></g><g fill=&quot;#c026d3&quot;><rect x=&quot;10&quot; y=&quot;58&quot; width=&quot;8&quot; height=&quot;26&quot; rx=&quot;2&quot;/><rect x=&quot;10&quot; y=&quot;76&quot; width=&quot;16&quot; height=&quot;8&quot; rx=&quot;2&quot;/><path d=&quot;M30 84 L37 58 H43 L50 84 H42 L41 76 H36 L35 84 Z&quot;/><rect x=&quot;54&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;20&quot; rx=&quot;2&quot;/><rect x=&quot;66&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;20&quot; rx=&quot;2&quot;/><rect x=&quot;54&quot; y=&quot;76&quot; width=&quot;20&quot; height=&quot;8&quot; rx=&quot;2&quot;/><rect x=&quot;78&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;20&quot; rx=&quot;2&quot;/><rect x=&quot;86&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;12&quot; rx=&quot;2&quot;/></g></svg>'">
+    </div>
+    <span class="topbar-text">rd5 launcher</span>
   </div>
 
-  <div class="files-list">
-    <div class="file-row">
-      <div>
-        <div class="file-name">🐍 rd5_launcher.py</div>
-        <div class="file-desc">Главный файл — весь код лаунчера</div>
-      </div>
-      <div class="file-size">~70 KB</div>
-    </div>
-    <div class="file-row">
-      <div>
-        <div class="file-name">📖 README.md</div>
-        <div class="file-desc">Инструкция по установке</div>
-      </div>
-      <div class="file-size">~2 KB</div>
-    </div>
-    <div class="file-row">
-      <div>
-        <div class="file-name">📦 requirements.txt</div>
-        <div class="file-desc">Зависимости Python (3 пакета)</div>
-      </div>
-      <div class="file-size">~50 B</div>
-    </div>
-    <div class="file-row">
-      <div>
-        <div class="file-name">⚡ zapysc.bat</div>
-        <div class="file-desc">Запуск лаунчера двойным кликом (Windows)</div>
-      </div>
-      <div class="file-size">~60 B</div>
-    </div>
-  </div>
+  <!-- ===== ГЛАВНЫЙ ЭКРАН ПО ЧЕРТЕЖУ ===== -->
+  <section class="hero">
 
-  <div class="status" id="status"></div>
+    <!-- Левая часть -->
+    <div class="hero-left">
+      <div class="credits">
+        <span class="credit-main">создано gkam</span>
+        <span class="credit-name">(Камиль)</span>
+      </div>
 
-  <div class="hint">
-    <strong>После скачивания:</strong><br>
-    1. Распакуйте ZIP в любую папку<br>
-    2. Один раз установите зависимости: <code>pip install -r requirements.txt</code><br>
-    3. Дважды кликните <code>zapysc.bat</code> — лаунчер запустится<br>
-    <span style="color:#a78bfa;font-size:11px;">※ Всё уже настроено — выбирать ничего не нужно</span>
-  </div>
+      <a href="https://github.com/Gkam116/RD5Launcher"
+         target="_blank"
+         rel="noopener"
+         class="download-btn">скачать</a>
+
+      <a href="https://github.com/Gkam116/RD5Launcher"
+         target="_blank"
+         rel="noopener"
+         class="chain-link"
+         title="Открыть GitHub">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M26 38 L16 48 a10 10 0 0 1 -14 -14 l10 -10 a10 10 0 0 1 14 0"/>
+          <path d="M38 26 L48 16 a10 10 0 0 1 14 14 l-10 10 a10 10 0 0 1 -14 0"/>
+          <line x1="22" y1="42" x2="42" y2="22"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Правая часть -->
+    <div class="hero-right">
+      <div class="brand-row">
+        <div class="logo-badge">
+          <img src="logo.png" alt="rd5 launcher logo" class="logo-img"
+               onerror="this.outerHTML='<svg viewBox=&quot;0 0 100 100&quot; class=&quot;logo-img&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;><rect width=&quot;100&quot; height=&quot;100&quot; rx=&quot;10&quot; fill=&quot;#000&quot;/><g fill=&quot;#00e640&quot; shape-rendering=&quot;crispEdges&quot;><rect x=&quot;16&quot; y=&quot;20&quot; width=&quot;10&quot; height=&quot;30&quot;/><rect x=&quot;16&quot; y=&quot;20&quot; width=&quot;20&quot; height=&quot;10&quot;/><rect x=&quot;26&quot; y=&quot;30&quot; width=&quot;10&quot; height=&quot;8&quot;/><rect x=&quot;46&quot; y=&quot;18&quot; width=&quot;10&quot; height=&quot;32&quot;/><rect x=&quot;56&quot; y=&quot;18&quot; width=&quot;16&quot; height=&quot;9&quot;/><rect x=&quot;72&quot; y=&quot;27&quot; width=&quot;10&quot; height=&quot;16&quot;/><rect x=&quot;56&quot; y=&quot;43&quot; width=&quot;16&quot; height=&quot;9&quot;/></g><g shape-rendering=&quot;crispEdges&quot;><rect x=&quot;60&quot; y=&quot;38&quot; width=&quot;8&quot; height=&quot;6&quot; fill=&quot;#d97706&quot;/><rect x=&quot;68&quot; y=&quot;34&quot; width=&quot;6&quot; height=&quot;6&quot; fill=&quot;#f59e0b&quot;/></g><g fill=&quot;#c026d3&quot;><rect x=&quot;10&quot; y=&quot;58&quot; width=&quot;8&quot; height=&quot;26&quot; rx=&quot;2&quot;/><rect x=&quot;10&quot; y=&quot;76&quot; width=&quot;16&quot; height=&quot;8&quot; rx=&quot;2&quot;/><path d=&quot;M30 84 L37 58 H43 L50 84 H42 L41 76 H36 L35 84 Z&quot;/><rect x=&quot;54&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;20&quot; rx=&quot;2&quot;/><rect x=&quot;66&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;20&quot; rx=&quot;2&quot;/><rect x=&quot;54&quot; y=&quot;76&quot; width=&quot;20&quot; height=&quot;8&quot; rx=&quot;2&quot;/><rect x=&quot;78&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;20&quot; rx=&quot;2&quot;/><rect x=&quot;86&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;12&quot; rx=&quot;2&quot;/></g></svg>'">
+        </div>
+        <h1 class="launcher-title">rd5 launcher</h1>
+      </div>
+
+      <p class="launcher-subtitle">лаунчер для людей</p>
+      <p class="dependency-label">зависимость</p>
+
+      <div class="commands">
+        <button class="command" data-copy="pip install -r requirements.txt">
+          pip install -r requirements.txt
+        </button>
+        <button class="command" data-copy="python rd5_launcher.py">
+          python rd5_launcher.py
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== ТЕМЫ И СКРИНШОТЫ ===== -->
+  <section class="themes-section">
+    <div class="section-head">
+      <h2>Темы и скриншоты</h2>
+      <div class="theme-switcher" id="themeSwitcher">
+        <button class="theme-pill active" data-theme="old-green">Old Green</button>
+        <button class="theme-pill" data-theme="dark-neon">Dark Neon</button>
+      </div>
+    </div>
+
+    <div class="shots-grid">
+      <div class="shot-card">
+        <img src="screenshots/main-screen.png" alt="Главный экран"
+             onerror="this.style.display='none'; this.nextElementSibling.innerHTML='<strong>Главный экран</strong><br>Добавь screenshots/main-screen.png'">
+        <div class="shot-caption"><strong>Главный экран</strong> — интерфейс лаунчера</div>
+      </div>
+
+      <div class="shot-card">
+        <img src="screenshots/old-green.png" alt="Old Green"
+             onerror="this.style.display='none'; this.nextElementSibling.innerHTML='<strong>Old Green</strong><br>Добавь screenshots/old-green.png'">
+        <div class="shot-caption"><strong>Old Green</strong> — зелёная ретро-тема</div>
+      </div>
+
+      <div class="shot-card">
+        <img src="screenshots/dark-neon.png" alt="Dark Neon"
+             onerror="this.style.display='none'; this.nextElementSibling.innerHTML='<strong>Dark Neon</strong><br>Добавь screenshots/dark-neon.png'">
+        <div class="shot-caption"><strong>Dark Neon</strong> — тёмный неон</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">
+      <div class="logo-badge">
+        <img src="logo.png" alt="logo" class="logo-img"
+             onerror="this.outerHTML='<svg viewBox=&quot;0 0 100 100&quot; class=&quot;logo-img&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;><rect width=&quot;100&quot; height=&quot;100&quot; rx=&quot;10&quot; fill=&quot;#000&quot;/><g fill=&quot;#00e640&quot; shape-rendering=&quot;crispEdges&quot;><rect x=&quot;16&quot; y=&quot;20&quot; width=&quot;10&quot; height=&quot;30&quot;/><rect x=&quot;16&quot; y=&quot;20&quot; width=&quot;20&quot; height=&quot;10&quot;/><rect x=&quot;26&quot; y=&quot;30&quot; width=&quot;10&quot; height=&quot;8&quot;/><rect x=&quot;46&quot; y=&quot;18&quot; width=&quot;10&quot; height=&quot;32&quot;/><rect x=&quot;56&quot; y=&quot;18&quot; width=&quot;16&quot; height=&quot;9&quot;/><rect x=&quot;72&quot; y=&quot;27&quot; width=&quot;10&quot; height=&quot;16&quot;/><rect x=&quot;56&quot; y=&quot;43&quot; width=&quot;16&quot; height=&quot;9&quot;/></g><g shape-rendering=&quot;crispEdges&quot;><rect x=&quot;60&quot; y=&quot;38&quot; width=&quot;8&quot; height=&quot;6&quot; fill=&quot;#d97706&quot;/><rect x=&quot;68&quot; y=&quot;34&quot; width=&quot;6&quot; height=&quot;6&quot; fill=&quot;#f59e0b&quot;/></g><g fill=&quot;#c026d3&quot;><rect x=&quot;10&quot; y=&quot;58&quot; width=&quot;8&quot; height=&quot;26&quot; rx=&quot;2&quot;/><rect x=&quot;10&quot; y=&quot;76&quot; width=&quot;16&quot; height=&quot;8&quot; rx=&quot;2&quot;/><path d=&quot;M30 84 L37 58 H43 L50 84 H42 L41 76 H36 L35 84 Z&quot;/><rect x=&quot;54&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;20&quot; rx=&quot;2&quot;/><rect x=&quot;66&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;20&quot; rx=&quot;2&quot;/><rect x=&quot;54&quot; y=&quot;76&quot; width=&quot;20&quot; height=&quot;8&quot; rx=&quot;2&quot;/><rect x=&quot;78&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;20&quot; rx=&quot;2&quot;/><rect x=&quot;86&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;12&quot; rx=&quot;2&quot;/></g></svg>'">
+      </div>
+      <span>создано gkam (Камиль)</span>
+    </div>
+    <a href="https://github.com/Gkam116/RD5Launcher" target="_blank" rel="noopener">github.com/Gkam116/RD5Launcher</a>
+  </footer>
+
 </div>
 
-<!-- ============================================================ -->
-<!-- ВСТРОЕННЫЕ ФАЙЛЫ -->
-<!-- ============================================================ -->
+<div class="copied-toast" id="toast">Скопировано!</div>
 
-<script type="text/plain" id="requirements.txt">requests>=2.31.0
-customtkinter>=5.2.0
-Pillow>=10.0.0</script>
-
-<script type="text/plain" id="zapysc.bat">@echo off
-cd /d "%~dp0"
-python rd5_launcher.py
-pause</script>
-
-<script type="text/plain" id="README.md"># RD5 Launcher v3.4
-
-Полноценный лаунчер Minecraft с аккаунтами, сборками, Modrinth + CurseForge, Steam/Epic, консолью и настройками.
-
-## Возможности
-- 3 типа аккаунтов: локальный, Microsoft, Ely.by
-- Сборки модов с автоустановкой Fabric
-- Modrinth + CurseForge (по API-ключу) — поиск и установка в 1 клик
-- Steam: список ВСЕХ установленных игр из всех библиотек (C:, D:, E:, ...), без служебных утилит
-- Epic Games: запуск и вход
-- Цветная консоль с 4 темами
-- Настройки: тема консоли, размер шрифта, путь к Java, CurseForge API Key
-
-## Установка
-    pip install -r requirements.txt
-
-## Запуск
-    python rd5_launcher.py
-
-## Сборка .exe
-    pip install pyinstaller
-    pyinstaller --onefile --windowed --name "RD5 Launcher" rd5_launcher.py
-
-## CurseForge API Key
-1. Откройте ⚙ Настройки → блок "🔥 CurseForge API Key"
-2. Нажмите "🔗 Получить ключ" → console.curseforge.com
-3. Войдите, создайте API Key ($2a$10$...)
-4. Вставьте в поле → "💾 Сохранить"
-
-## Steam — фикс v3.4
-- Ищет игры во ВСЕХ библиотеках (парсит libraryfolders.vdf)
-- Скрывает Steamworks Common Redistributables, Proton, Steam Linux Runtime, SteamVR
-- Проверяет, что папка игры реально существует</script>
-
-<script type="text/plain" id="rd5_launcher.py">#!/usr/bin/env python3
-"""RD5 Launcher v3.4 — accounts, modpacks, Modrinth + CurseForge, Steam/Epic (all libs), console, settings."""
-
-import os, sys, io, json, uuid, time, hashlib, zipfile, subprocess, threading, webbrowser, re
-from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor, as_completed
-
-import requests
-import customtkinter as ctk
-from tkinter import messagebox, simpledialog
-
-try:
-    from PIL import Image
-    HAS_PIL = True
-except ImportError:
-    HAS_PIL = False
-
-# ---------- Константы ----------
-CLIENT_ID = "c36a9fb6-4f2a-41ff-90bd-ae7cc92031eb"
-SCOPE = "XboxLive.signin offline_access"
-MS_DEVICE_URL = "https://login.microsoftonline.com/consumers/oauth2/v2.0/devicecode"
-MS_TOKEN_URL = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token"
-MANIFEST_URL = "https://launchermeta.mojang.com/mc/game/version_manifest_v2.json"
-RESOURCES_URL = "https://resources.download.minecraft.net"
-ELY_AUTH_URL = "https://authserver.ely.by/auth/authenticate"
-FABRIC_META = "https://meta.fabricmc.net/v2"
-MODRINTH_BASE = "https://api.modrinth.com/v2"
-CURSEFORGE_BASE = "https://api.curseforge.com/v1"
-CURSEFORGE_GAME_ID = 432  # Minecraft
-
-DATA_DIR = Path.home() / ".rd5_launcher"
-GAME_DIR = DATA_DIR / "game"
-CONFIG_FILE = DATA_DIR / "config.json"
-ACCOUNTS_FILE = DATA_DIR / "accounts.json"
-MODPACKS_DIR = DATA_DIR / "modpacks"
-for d in (DATA_DIR, GAME_DIR, MODPACKS_DIR):
-    d.mkdir(parents=True, exist_ok=True)
-
-# ---------- Цвета ----------
-BG = "#0f0f17"
-PANEL = "#1a1a2e"
-CARD = "#22223a"
-CARD_HOVER = "#2d2d50"
-ACCENT = "#7c3aed"
-ACCENT_HOVER = "#6d28d9"
-TEXT = "#e0e0f0"
-TEXT_DIM = "#808090"
-SUCCESS = "#22c55e"
-DANGER = "#ef4444"
-CF_ORANGE = "#f16436"
-
-# ---------- Темы консоли ----------
-CONSOLE_THEMES = {
-    "Dark":   {"bg": "#0f0f17", "fg": "#e0e0f0"},
-    "Light":  {"bg": "#ffffff", "fg": "#1a1a2e"},
-    "Matrix": {"bg": "#000000", "fg": "#00ff00"},
-    "Purple": {"bg": "#1a0a2e", "fg": "#c084fc"},
-}
-
-ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("blue")
-
-# ---------- Утилиты ----------
-def load_json(path, default=None):
-    if path.exists():
-        try: return json.loads(path.read_text(encoding="utf-8"))
-        except Exception: pass
-    return default if default is not None else {}
-
-def save_json(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-
-def offline_uuid(name):
-    d = bytearray(hashlib.md5(("OfflinePlayer:" + name).encode()).digest())
-    d[6] = (d[6] & 0x0F) | 0x30; d[8] = (d[8] & 0x3F) | 0x80
-    return str(uuid.UUID(bytes=bytes(d)))
-
-def rules_allow(rules):
-    if not rules: return True
-    allowed = False
-    cur = "windows" if sys.platform.startswith("win") else ("osx" if sys.platform == "darwin" else "linux")
-    for rule in rules:
-        if "features" in rule: continue
-        os_rule = rule.get("os"); matches = True
-        if os_rule and os_rule.get("name") and os_rule["name"] != cur: matches = False
-        if matches: allowed = (rule.get("action") == "allow")
-    return allowed
-
-def sanitize_name(name):
-    return "".join(c if c.isalnum() or c in "-_ " else "_" for c in name).strip()[:40] or "modpack"
-
-# ---------- Настройки ----------
-DEFAULT_SETTINGS = {
-    "console_theme": "Dark",
-    "console_font_size": 11,
-    "java_path": "",
-    "curseforge_api_key": "",
-}
-def load_settings():
-    cfg = load_json(CONFIG_FILE, {})
-    return {**DEFAULT_SETTINGS, **cfg}
-def save_settings(s):
-    save_json(CONFIG_FILE, s)
-
-# ---------- Steam / Epic ----------
-STEAM_SKIP_APPIDS = {
-    "228980", "1070560", "1391110", "1628350", "250820", "480",
-    "2180100", "961940", "1161040", "1245040", "1493710",
-    "1580130", "1826330", "2230260", "2519830",
-}
-STEAM_SKIP_NAMES = [
-    "steamworks common redistributables", "steam linux runtime",
-    "steamvr", "proton ", "proton experimental", "steam os", "steam play",
-]
-
-def find_steam_path():
-    for p in [Path("C:/Program Files (x86)/Steam"), Path("C:/Program Files/Steam"),
-              Path(os.path.expanduser("~/.steam/steam")),
-              Path(os.path.expanduser("~/Library/Application Support/Steam"))]:
-        if (p / "steamapps").exists(): return p
-    if sys.platform.startswith("win"):
-        try:
-            import winreg
-            k = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam")
-            v, _ = winreg.QueryValueEx(k, "SteamPath")
-            return Path(v)
-        except Exception: pass
-    return None
-
-def _resolve_library(path_str):
-    p = Path(path_str.replace("\\\\", "\\"))
-    if (p / "steamapps").exists(): return p / "steamapps"
-    if p.name == "steamapps" and p.exists(): return p
-    return None
-
-def get_steam_library_folders(steam_path=None):
-    if steam_path is None: steam_path = find_steam_path()
-    if not steam_path: return []
-    folders = []
-    main = steam_path / "steamapps"
-    if main.exists(): folders.append(main)
-    vdf_path = None
-    for cand in (steam_path / "steamapps" / "libraryfolders.vdf",
-                 steam_path / "config" / "libraryfolders.vdf"):
-        if cand.exists(): vdf_path = cand; break
-    if not vdf_path: return folders
-    try: text = vdf_path.read_text(encoding="utf-8", errors="ignore")
-    except Exception: return folders
-    for m in re.finditer(r'"path"\s+"([^"]+)"', text):
-        lib = _resolve_library(m.group(1))
-        if lib and lib not in folders: folders.append(lib)
-    if len(folders) <= 1:
-        for m in re.finditer(r'"(\d+)"\s+"([^"]+)"', text):
-            lib = _resolve_library(m.group(2))
-            if lib and lib not in folders: folders.append(lib)
-    return folders
-
-def get_steam_games():
-    folders = get_steam_library_folders()
-    games = []; seen = set()
-    for lib in folders:
-        if not lib.exists(): continue
-        for acf in lib.glob("appmanifest_*.acf"):
-            try:
-                text = acf.read_text(encoding="utf-8", errors="ignore")
-                nm = re.search(r'"name"\s+"([^"]+)"', text)
-                ai = re.search(r'"appid"\s+"(\d+)"', text)
-                if not nm or not ai: continue
-                appid = ai.group(1); name = nm.group(1)
-                if appid in seen: continue
-                if appid in STEAM_SKIP_APPIDS: continue
-                nl = name.lower()
-                if any(skip in nl for skip in STEAM_SKIP_NAMES): continue
-                idir = re.search(r'"installdir"\s+"([^"]+)"', text)
-                if idir:
-                    game_dir = lib / "common" / idir.group(1)
-                    if not game_dir.exists(): continue
-                seen.add(appid)
-                games.append({"appid": appid, "name": name})
-            except Exception: pass
-    return sorted(games, key=lambda x: x["name"].lower())
-
-def find_epic_launcher():
-    if sys.platform.startswith("win"):
-        for p in [Path("C:/Program Files (x86)/Epic Games/Launcher/Portal/Binaries/Win32/EpicGamesLauncher.exe"),
-                  Path("C:/Program Files/Epic Games/Launcher/Portal/Binaries/Win32/EpicGamesLauncher.exe")]:
-            if p.exists(): return p
-    return None
-
-def open_steam():
-    if sys.platform.startswith("win"):
-        try: os.startfile("steam://open/"); return True
-        except Exception: pass
-    sp = find_steam_path()
-    if sp:
-        exe = sp / ("steam.exe" if sys.platform.startswith("win") else "steam.sh")
-        if exe.exists(): subprocess.Popen([str(exe)], shell=False); return True
-    return False
-
-def open_epic():
-    if sys.platform.startswith("win"):
-        try: os.startfile("com.epicgames.launcher://apps"); return True
-        except Exception: pass
-    exe = find_epic_launcher()
-    if exe: subprocess.Popen([str(exe)]); return True
-    return False
-
-# ---------- Аккаунты ----------
-class Account:
-    def __init__(self, data):
-        self.type = data.get("type", "offline")
-        self.username = data.get("username", "")
-        self.uuid = data.get("uuid", "")
-        self.access_token = data.get("access_token", "0")
-        self.refresh_token = data.get("refresh_token", "")
-        self.profile = data.get("profile", {})
-        self.label = data.get("label", self.username)
-
-    def to_dict(self):
-        return {k: getattr(self, k) for k in
-                ("type", "username", "uuid", "access_token", "refresh_token", "profile", "label")}
-
-    @staticmethod
-    def new_offline(name):
-        uid = offline_uuid(name)
-        return Account({"type": "offline", "username": name, "uuid": uid,
-                        "profile": {"id": uid, "name": name}, "label": f"Локальный · {name}"})
-
-class AccountManager:
-    def __init__(self):
-        d = load_json(ACCOUNTS_FILE, {})
-        self.accounts = [Account(a) for a in d.get("accounts", [])]
-        self.current_index = d.get("current", 0)
-        if self.accounts and not (0 <= self.current_index < len(self.accounts)):
-            self.current_index = 0
-    def save(self):
-        save_json(ACCOUNTS_FILE, {"accounts": [a.to_dict() for a in self.accounts],
-                                   "current": self.current_index})
-    def add(self, acc):
-        self.accounts.append(acc); self.current_index = len(self.accounts) - 1; self.save()
-    def remove(self, i):
-        if 0 <= i < len(self.accounts):
-            self.accounts.pop(i)
-            if self.current_index >= len(self.accounts):
-                self.current_index = max(0, len(self.accounts) - 1)
-            self.save()
-    def current(self):
-        return self.accounts[self.current_index] if 0 <= self.current_index < len(self.accounts) else None
-    def set_current(self, i):
-        if 0 <= i < len(self.accounts):
-            self.current_index = i; self.save()
-
-# ---------- Microsoft Auth ----------
-class MicrosoftAuth:
-    def __init__(self, acc): self.acc = acc
-    def device_flow(self, on_status=None):
-        r = requests.post(MS_DEVICE_URL, data={"client_id": CLIENT_ID, "scope": SCOPE}, timeout=30)
-        if r.status_code != 200:
-            try: err = r.json(); raise Exception(f"{err.get('error')}: {err.get('error_description','')}")
-            except ValueError: r.raise_for_status()
-        dc = r.json()
-        if on_status: on_status(f"Откройте {dc['verification_uri']} · код: {dc['user_code']}")
-        try: webbrowser.open(dc["verification_uri"])
-        except Exception: pass
-        start = time.time(); interval = dc.get("interval", 5); expires = dc.get("expires_in", 900)
-        while time.time() - start < expires:
-            r = requests.post(MS_TOKEN_URL, data={"client_id": CLIENT_ID,
-                "grant_type": "urn:ietf:params:oauth:grant-type:device_code",
-                "device_code": dc["device_code"]}, timeout=30)
-            if r.status_code == 200:
-                data = r.json()
-                self.acc.access_token = data["access_token"]
-                self.acc.refresh_token = data.get("refresh_token", "")
-                self._xbox_chain(on_status); return
-            err = r.json().get("error")
-            if err == "authorization_pending": time.sleep(interval); continue
-            if err == "slow_down": interval += 5; time.sleep(interval); continue
-            raise Exception(f"Ошибка: {r.json()}")
-        raise TimeoutError("Код истёк")
-    def _xbox_chain(self, on_status=None):
-        if on_status: on_status("Xbox Live...")
-        r = requests.post("https://user.auth.xboxlive.com/user/authenticate", json={
-            "Properties": {"AuthMethod": "RPS", "SiteName": "user.auth.xboxlive.com",
-                           "RpsTicket": f"d={self.acc.access_token}"},
-            "RelyingParty": "http://auth.xboxlive.com", "TokenType": "JWT"}, timeout=30)
-        r.raise_for_status(); xbl = r.json(); uhs = xbl["DisplayClaims"]["xui"][0]["uhs"]
-        if on_status: on_status("XSTS...")
-        r = requests.post("https://xsts.auth.xboxlive.com/xsts/authorize", json={
-            "Properties": {"SandboxId": "RETAIL", "UserTokens": [xbl["Token"]]},
-            "RelyingParty": "rp://api.minecraftservices.com/", "TokenType": "JWT"}, timeout=30)
-        if r.status_code == 401:
-            code = r.json().get("XErr")
-            if code == 2148916233: raise Exception("Нет Xbox-профиля. Создайте на xbox.com")
-            if code == 2148916238: raise Exception("Детский аккаунт — семейная группа Microsoft")
-            raise Exception(f"XSTS: {r.json()}")
-        r.raise_for_status(); xsts = r.json()
-        if on_status: on_status("Minecraft...")
-        r = requests.post("https://api.minecraftservices.com/authentication/login_with_xbox",
-                          json={"identityToken": f"XBL3.0 x={uhs};{xsts['Token']}"}, timeout=30)
-        r.raise_for_status(); mc_token = r.json()["access_token"]
-        r = requests.get("https://api.minecraftservices.com/minecraft/profile",
-                         headers={"Authorization": f"Bearer {mc_token}"}, timeout=30)
-        if r.status_code == 404: raise Exception("Аккаунт не владеет Minecraft: Java Edition")
-        r.raise_for_status(); prof = r.json()
-        self.acc.uuid = prof["id"]; self.acc.username = prof["name"]
-        self.acc.profile = {"id": prof["id"], "name": prof["name"]}
-        self.acc.label = f"Microsoft · {prof['name']}"; self.acc.access_token = mc_token
-
-# ---------- Ely.by Auth ----------
-class ElyByAuth:
-    def __init__(self, acc):
-        self.acc = acc; self.client_token = "rd5_launcher_v34"
-    def login(self, username, password, on_status=None):
-        if on_status: on_status("Ely.by...")
-        r = requests.post(ELY_AUTH_URL, json={"username": username, "password": password,
-            "clientToken": self.client_token, "requestUser": True}, timeout=30)
-        if r.status_code != 200:
-            raise Exception(f"Ely.by: {r.json().get('errorMessage', r.text)}")
-        d = r.json()
-        self.acc.access_token = d["accessToken"]; self.acc.refresh_token = d.get("refreshToken", "")
-        self.acc.uuid = d["selectedProfile"]["id"]; self.acc.username = d["selectedProfile"]["name"]
-        self.acc.profile = {"id": d["selectedProfile"]["id"], "name": d["selectedProfile"]["name"]}
-        self.acc.label = f"Ely.by · {self.acc.username}"
-
-# ---------- Downloader ----------
-class Downloader:
-    def __init__(self, game_dir):
-        self.game_dir = Path(game_dir)
-        self.versions_dir = self.game_dir / "versions"
-        self.libraries_dir = self.game_dir / "libraries"
-        self.assets_dir = self.game_dir / "assets"
-
-    def fetch_json(self, url):
-        r = requests.get(url, timeout=30); r.raise_for_status(); return r.json()
-
-    def download(self, url, dest, sha1=None, retries=3):
-        dest = Path(dest); dest.parent.mkdir(parents=True, exist_ok=True)
-        if dest.exists() and sha1:
-            try:
-                if hashlib.sha1(dest.read_bytes()).hexdigest() == sha1: return
-            except Exception: pass
-        last = None
-        for _ in range(retries):
-            try:
-                r = requests.get(url, timeout=60, stream=True); r.raise_for_status()
-                tmp = dest.with_suffix(dest.suffix + ".part")
-                with open(tmp, "wb") as f:
-                    for chunk in r.iter_content(65536): f.write(chunk)
-                if sha1 and hashlib.sha1(tmp.read_bytes()).hexdigest() != sha1:
-                    tmp.unlink(); continue
-                tmp.replace(dest); return
-            except Exception as e: last = e
-        raise last
-
-    def download_many(self, tasks, log):
-        if not tasks: return
-        with ThreadPoolExecutor(max_workers=8) as ex:
-            futs = {ex.submit(self.download, u, d, s): (u, d) for u, d, s in tasks}
-            for i, fut in enumerate(as_completed(futs), 1):
-                try: fut.result()
-                except Exception as e: log(f"Ошибка: {e}")
-                if i % 25 == 0 or i == len(tasks): log(f"  {i}/{len(tasks)}")
-
-    def install_version(self, vi, log):
-        vid = vi["id"]; vdir = self.versions_dir / vid; vdir.mkdir(parents=True, exist_ok=True)
-        (vdir / f"{vid}.json").write_text(json.dumps(vi, indent=2))
-        tasks = [(vi["downloads"]["client"]["url"], str(vdir / f"{vid}.jar"),
-                  vi["downloads"]["client"]["sha1"])]
-        log("Библиотеки...")
-        for lib in vi["libraries"]:
-            if not rules_allow(lib.get("rules")): continue
-            art = lib.get("downloads", {}).get("artifact")
-            if art: tasks.append((art["url"], str(self.libraries_dir / art["path"]), art["sha1"]))
-        log("Ассеты...")
-        ai = vi.get("assetIndex"); idx_data = None
-        if ai:
-            tasks.append((ai["url"], str(self.assets_dir / "indexes" / f"{ai['id']}.json"), ai["sha1"]))
-            idx_data = self.fetch_json(ai["url"])
-        if idx_data:
-            for _, obj in idx_data["objects"].items():
-                h = obj["hash"]
-                tasks.append((f"{RESOURCES_URL}/{h[:2]}/{h}",
-                              str(self.assets_dir / "objects" / h[:2] / h), h))
-        self.download_many(tasks, log)
-        log("Готово.")
-
-_DOWNLOADER = Downloader(GAME_DIR)
-
-# ---------- Fabric ----------
-def install_fabric(mc_version, log):
-    r = requests.get(f"{FABRIC_META}/versions/loader/{mc_version}", timeout=30)
-    r.raise_for_status(); loaders = r.json()
-    if not loaders: raise Exception(f"Fabric не поддерживает {mc_version}")
-    loader_ver = loaders[0]["loader"]["version"]
-    log(f"Fabric {loader_ver} для {mc_version}...")
-    r = requests.get(f"{FABRIC_META}/versions/loader/{mc_version}/{loader_ver}/profile/json", timeout=30)
-    r.raise_for_status(); profile = r.json()
-    vid = profile["id"]
-    vdir = GAME_DIR / "versions" / vid; vdir.mkdir(parents=True, exist_ok=True)
-    (vdir / f"{vid}.json").write_text(json.dumps(profile, indent=2))
-    tasks = []
-    for lib in profile.get("libraries", []):
-        name = lib.get("name", "")
-        if ":" not in name: continue
-        parts = name.split(":")
-        if len(parts) < 3: continue
-        group, artifact, ver = parts[0], parts[1], parts[2]
-        base = lib.get("url", "https://maven.fabricmc.net/")
-        if not base.endswith("/"): base += "/"
-        path = f"{group.replace('.', '/')}/{artifact}/{ver}/{artifact}-{ver}.jar"
-        tasks.append((base + path, str(GAME_DIR / "libraries" / path), None))
-    if tasks:
-        log(f"Библиотеки Fabric ({len(tasks)})...")
-        _DOWNLOADER.download_many(tasks, log)
-    log(f"Fabric установлен: {vid}")
-    return vid
-
-# ---------- Version load ----------
-def load_version(vid):
-    vfile = GAME_DIR / "versions" / vid / f"{vid}.json"
-    if not vfile.exists(): raise Exception(f"Версия {vid} не найдена")
-    data = json.loads(vfile.read_text(encoding="utf-8"))
-    parent_id = data.get("inheritsFrom")
-    if parent_id:
-        parent = load_version(parent_id)
-        merged = dict(parent)
-        merged["id"] = data["id"]
-        merged["mainClass"] = data.get("mainClass", parent["mainClass"])
-        merged["libraries"] = parent.get("libraries", []) + data.get("libraries", [])
-        if "arguments" in data:
-            args = dict(parent.get("arguments", {}))
-            args["jvm"] = args.get("jvm", []) + data["arguments"].get("jvm", [])
-            args["game"] = args.get("game", []) + data["arguments"].get("game", [])
-            merged["arguments"] = args
-        return merged
-    return data
-
-def get_client_jar(vid):
-    jar = GAME_DIR / "versions" / vid / f"{vid}.jar"
-    if jar.exists(): return jar
-    vfile = GAME_DIR / "versions" / vid / f"{vid}.json"
-    if vfile.exists():
-        data = json.loads(vfile.read_text())
-        parent = data.get("inheritsFrom")
-        if parent: return get_client_jar(parent)
-    raise Exception(f"Jar для {vid} не найден")
-
-# ---------- Java ----------
-def find_java(settings=None):
-    if settings is None: settings = load_settings()
-    jp = settings.get("java_path", "")
-    if jp and Path(jp).exists(): return jp
-    try:
-        subprocess.run(["java", "-version"], capture_output=True, check=True); return "java"
-    except Exception: pass
-    if sys.platform.startswith("win"):
-        for base in (Path("C:/Program Files/Java"), Path("C:/Program Files/Eclipse Adoptium"),
-                     Path("C:/Program Files/Microsoft")):
-            if base.exists():
-                for p in base.rglob("java.exe"): return str(p)
-    raise Exception("Java не найдена. Установите Java 21 с adoptium.net")
-
-# ---------- Launch ----------
-def build_launch_cmd(vi, acc, game_dir, java_path):
-    vid = vi["id"]
-    natives = GAME_DIR / "versions" / vid / "natives"
-    natives.mkdir(parents=True, exist_ok=True)
-    libs_dir = GAME_DIR / "libraries"; assets_dir = GAME_DIR / "assets"
-    client_jar = get_client_jar(vid)
-    cur = "windows" if sys.platform.startswith("win") else ("osx" if sys.platform == "darwin" else "linux")
-    for lib in vi["libraries"]:
-        if not rules_allow(lib.get("rules")): continue
-        cls = lib.get("downloads", {}).get("classifiers") or {}
-        for k, art in cls.items():
-            if "natives" in k and cur in k:
-                zp = libs_dir / art["path"]
-                if zp.exists():
-                    try:
-                        with zipfile.ZipFile(zp) as z: z.extractall(natives)
-                    except Exception: pass
-                break
-    cp = [str(client_jar)]
-    for lib in vi["libraries"]:
-        if not rules_allow(lib.get("rules")): continue
-        art = lib.get("downloads", {}).get("artifact")
-        if art:
-            jar_path = libs_dir / art["path"]
-            if jar_path.exists(): cp.append(str(jar_path))
-            continue
-        name = lib.get("name", "")
-        if name and ":" in name:
-            parts = name.split(":")
-            if len(parts) >= 3:
-                group, artifact, ver = parts[0], parts[1], parts[2]
-                base_url = lib.get("url", "https://maven.fabricmc.net/")
-                if not base_url.endswith("/"): base_url += "/"
-                path = f"{group.replace('.', '/')}/{artifact}/{ver}/{artifact}-{ver}.jar"
-                jar_path = libs_dir / path
-                if jar_path.exists(): cp.append(str(jar_path))
-    classpath = os.pathsep.join(cp)
-    p = acc.profile or {"id": acc.uuid, "name": acc.username}
-    vars_ = {
-        "auth_player_name": p.get("name", acc.username), "version_name": vid,
-        "game_directory": str(game_dir), "assets_root": str(assets_dir),
-        "assets_index_name": vi.get("assets", vi.get("assetIndex", {}).get("id", "legacy")),
-        "auth_uuid": p.get("id", acc.uuid).replace("-", ""),
-        "auth_access_token": acc.access_token or "0",
-        "clientid": CLIENT_ID if acc.type == "microsoft" else "0",
-        "auth_xuid": "0", "user_type": "msa" if acc.type == "microsoft" else "legacy",
-        "version_type": vi.get("type", "release"), "natives_directory": str(natives),
-        "launcher_name": "rd5_launcher", "launcher_version": "3.4.0", "classpath": classpath,
-    }
-    def subst(s):
-        for k, v in vars_.items(): s = s.replace(f"${{{k}}}", str(v))
-        return s
-    jvm = [subst(a) for a in vi.get("arguments", {}).get("jvm", []) if isinstance(a, str)]
-    game = [subst(a) for a in vi.get("arguments", {}).get("game", []) if isinstance(a, str)]
-    if not jvm: jvm = [f"-Djava.library.path={natives}", "-cp", classpath]
-    return [str(java_path)] + jvm + [vi["mainClass"]] + game
-
-# ---------- Modrinth ----------
-class Modrinth:
-    BASE = MODRINTH_BASE
-    def search(self, query="", mc_version=None, loader=None, project_type="mod",
-               sort="relevance", limit=20):
-        facets = []
-        if mc_version: facets.append([f"versions:{mc_version}"])
-        if loader: facets.append([f"categories:{loader}"])
-        if project_type: facets.append([f"project_type:{project_type}"])
-        params = {"query": query, "limit": limit, "index": sort}
-        if facets: params["facets"] = json.dumps(facets)
-        r = requests.get(f"{self.BASE}/search", params=params, timeout=30)
-        r.raise_for_status(); return r.json().get("hits", [])
-
-    def get_versions(self, project_id, mc_version=None, loader=None):
-        params = {}
-        if mc_version: params["game_versions"] = json.dumps([mc_version])
-        if loader: params["loaders"] = json.dumps([loader])
-        r = requests.get(f"{self.BASE}/project/{project_id}/version", params=params, timeout=30)
-        r.raise_for_status(); return r.json()
-
-# ---------- CurseForge ----------
-class CurseForge:
-    BASE = CURSEFORGE_BASE
-    CLASS_IDS = {"mod": 6, "resourcepack": 12, "modpack": 4471, "world": 17}
-    LOADER_TYPES = {"forge": 1, "fabric": 4, "quilt": 5, "neoforge": 6}
-
-    def __init__(self, api_key):
-        self.api_key = (api_key or "").strip()
-        self.headers = {"x-api-key": self.api_key, "Accept": "application/json"}
-
-    def _check_key(self):
-        if not self.api_key:
-            raise Exception(
-                "CurseForge API Key не задан.\n"
-                "Откройте ⚙ Настройки → «CurseForge API Key» → вставьте ключ.\n"
-                "Получить бесплатно: https://console.curseforge.com/"
-            )
-
-    def search(self, query="", mc_version=None, loader=None, project_type="mod", limit=20):
-        self._check_key()
-        params = {
-            "gameId": CURSEFORGE_GAME_ID,
-            "classId": self.CLASS_IDS.get(project_type, 6),
-            "searchFilter": query or "",
-            "sortField": 6,
-            "sortOrder": "desc",
-            "pageSize": limit,
-        }
-        if mc_version: params["gameVersion"] = mc_version
-        if loader and project_type == "mod" and loader in self.LOADER_TYPES:
-            params["modLoaderType"] = self.LOADER_TYPES[loader]
-        r = requests.get(f"{self.BASE}/mods/search", params=params,
-                         headers=self.headers, timeout=30)
-        if r.status_code == 403:
-            raise Exception("CurseForge: ключ недействителен или истёк. Проверьте API Key.")
-        if r.status_code == 401:
-            raise Exception("CurseForge: требуется API Key. Проверьте ключ в настройках.")
-        r.raise_for_status()
-        return r.json().get("data", [])
-
-    def get_files(self, mod_id, mc_version=None, loader=None):
-        self._check_key()
-        params = {"pageSize": 15}
-        if mc_version: params["gameVersion"] = mc_version
-        if loader and loader in self.LOADER_TYPES:
-            params["modLoaderType"] = self.LOADER_TYPES[loader]
-        r = requests.get(f"{self.BASE}/mods/{mod_id}/files", params=params,
-                         headers=self.headers, timeout=30)
-        r.raise_for_status()
-        return r.json().get("data", [])
-
-# ---------- Modpack helpers ----------
-def get_modpack_dir(name): return MODPACKS_DIR / sanitize_name(name)
-def load_modpacks(): return load_json(MODPACKS_DIR / "modpacks.json", {"modpacks": []}).get("modpacks", [])
-def save_modpacks(mps): save_json(MODPACKS_DIR / "modpacks.json", {"modpacks": mps})
-
-# ---------- Mod Browser ----------
-class ModBrowser(ctk.CTkToplevel):
-    def __init__(self, parent, modpack, cf_api_key="", on_change=None):
-        super().__init__(parent)
-        self.title(f"Моды — {modpack['name']}")
-        self.geometry("1000x780")
-        self.configure(fg_color=BG)
-        self.modpack = modpack
-        self.on_change = on_change
-        self.modrinth = Modrinth()
-        self.curseforge = CurseForge(cf_api_key)
-        self.hits = []
-        self._build_ui()
-        self._load_popular()
-
-    def _build_ui(self):
-        top = ctk.CTkFrame(self, fg_color=PANEL, corner_radius=0, height=64)
-        top.pack(fill="x"); top.pack_propagate(False)
-        ctk.CTkLabel(top,
-            text=f"📦 {self.modpack['name']}   ·   MC {self.modpack['mc_version']}   ·   {self.modpack['loader']}",
-            font=("Segoe UI", 14, "bold"), text_color=TEXT).pack(pady=18)
-
-        src_row = ctk.CTkFrame(self, fg_color="transparent")
-        src_row.pack(fill="x", padx=14, pady=(12, 4))
-        ctk.CTkLabel(src_row, text="Источник:", text_color=TEXT_DIM,
-                     font=("Segoe UI", 12)).pack(side="left", padx=(0, 8))
-        self.source_var = ctk.StringVar(value="Modrinth")
-        ctk.CTkSegmentedButton(src_row, values=["Modrinth", "CurseForge"],
-                                variable=self.source_var,
-                                command=self._on_source_change,
-                                selected_color=ACCENT,
-                                selected_hover_color=ACCENT_HOVER).pack(side="left")
-
-        sr = ctk.CTkFrame(self, fg_color="transparent")
-        sr.pack(fill="x", padx=14, pady=8)
-        self.search_entry = ctk.CTkEntry(sr, placeholder_text="Поиск (пусто = популярные)",
-                                          width=360, height=38)
-        self.search_entry.pack(side="left", padx=4)
-        self.search_entry.bind("<Return>", lambda e: self._do_search())
-        self.type_var = ctk.StringVar(value="mod")
-        ctk.CTkOptionMenu(sr, variable=self.type_var, values=["mod", "resourcepack"],
-                          width=150, height=38).pack(side="left", padx=4)
-        ctk.CTkButton(sr, text="🔍 Найти", width=110, height=38,
-                      fg_color=ACCENT, hover_color=ACCENT_HOVER,
-                      command=self._do_search).pack(side="left", padx=4)
-        ctk.CTkButton(sr, text="🔄", width=50, height=38, fg_color=CARD,
-                      hover_color=CARD_HOVER, command=self._load_popular).pack(side="left", padx=4)
-
-        self.result_frame = ctk.CTkScrollableFrame(self, fg_color=BG, corner_radius=10)
-        self.result_frame.pack(fill="both", expand=True, padx=14, pady=(0, 14))
-
-    def _on_source_change(self, value):
-        self._load_popular()
-
-    def _load_popular(self):
-        self.search_entry.delete(0, "end")
-        self._do_search()
-
-    def _do_search(self):
-        q = self.search_entry.get().strip()
-        source = self.source_var.get()
-        pt = self.type_var.get()
-        for w in self.result_frame.winfo_children(): w.destroy()
-        ctk.CTkLabel(self.result_frame,
-                     text=f"Загрузка из {source}...",
-                     text_color=TEXT_DIM, font=("Segoe UI", 12)).pack(pady=30)
-
-        def worker():
-            try:
-                if source == "Modrinth":
-                    loader = self.modpack["loader"] if pt == "mod" else None
-                    hits = self.modrinth.search(q, self.modpack["mc_version"],
-                                                 loader, pt, "downloads", 20)
-                    self.hits = [self._norm_modrinth(h, pt) for h in hits]
-                else:
-                    hits = self.curseforge.search(q, self.modpack["mc_version"],
-                                                   self.modpack["loader"], pt, 20)
-                    self.hits = [self._norm_cf(h, pt) for h in hits]
-                self.after(0, self._show_results)
-            except Exception as e:
-                self.after(0, lambda msg=str(e): self._show_error(msg))
-        threading.Thread(target=worker, daemon=True).start()
-
-    def _norm_modrinth(self, h, pt):
-        return {
-            "source": "modrinth",
-            "project_id": h["project_id"],
-            "title": h.get("title", "?"),
-            "author": h.get("author", "?"),
-            "description": h.get("description", ""),
-            "downloads": h.get("downloads", 0),
-            "icon_url": h.get("icon_url"),
-            "project_type": h.get("project_type", pt),
-        }
-
-    def _norm_cf(self, m, pt):
-        authors = m.get("authors") or [{}]
-        logo = m.get("logo") or {}
-        links = m.get("links") or {}
-        return {
-            "source": "curseforge",
-            "project_id": str(m.get("id", "")),
-            "title": m.get("name", "?"),
-            "author": authors[0].get("name", "?"),
-            "description": m.get("summary", ""),
-            "downloads": m.get("downloadCount", 0),
-            "icon_url": logo.get("thumbnailUrl") or logo.get("url"),
-            "project_type": pt,
-            "web_url": links.get("websiteUrl", ""),
-        }
-
-    def _show_error(self, msg):
-        for w in self.result_frame.winfo_children(): w.destroy()
-        frame = ctk.CTkFrame(self.result_frame, fg_color=CARD, corner_radius=10)
-        frame.pack(fill="x", padx=20, pady=30)
-        ctk.CTkLabel(frame, text="⚠ Ошибка", font=("Segoe UI", 14, "bold"),
-                     text_color=DANGER).pack(pady=(16, 4))
-        ctk.CTkLabel(frame, text=msg, font=("Segoe UI", 11),
-                     text_color=TEXT, wraplength=700,
-                     justify="left").pack(padx=20, pady=(0, 8))
-        if "API Key" in msg or "ключ" in msg.lower() or "api key" in msg.lower():
-            ctk.CTkButton(frame, text="🔗 Открыть console.curseforge.com",
-                          fg_color=CF_ORANGE, hover_color="#d9532a",
-                          command=lambda: webbrowser.open("https://console.curseforge.com/")
-                          ).pack(pady=(0, 16))
-
-    def _show_results(self):
-        for w in self.result_frame.winfo_children(): w.destroy()
-        if not self.hits:
-            ctk.CTkLabel(self.result_frame, text="Ничего не найдено",
-                         text_color=TEXT_DIM, font=("Segoe UI", 12)).pack(pady=30)
-            return
-        for h in self.hits: self._make_card(h)
-
-    def _make_card(self, hit):
-        card = ctk.CTkFrame(self.result_frame, fg_color=CARD, corner_radius=12, height=96)
-        card.pack(fill="x", pady=5, padx=6); card.pack_propagate(False)
-
-        icon_lbl = ctk.CTkLabel(card, text="📦", font=("Segoe UI", 34), width=80)
-        icon_lbl.pack(side="left", padx=10)
-        if HAS_PIL and hit.get("icon_url"):
-            def load_icon(url=hit["icon_url"], lbl=icon_lbl):
-                try:
-                    r = requests.get(url, timeout=10)
-                    if r.status_code == 200:
-                        img = Image.open(io.BytesIO(r.content)).convert("RGBA")
-                        img = img.resize((64, 64), Image.LANCZOS)
-                        cimg = ctk.CTkImage(light_image=img, dark_image=img, size=(64, 64))
-                        self.after(0, lambda: (lbl.configure(image=cimg, text=""),
-                                                setattr(lbl, "_img", cimg)))
-                except Exception: pass
-            threading.Thread(target=load_icon, daemon=True).start()
-
-        info = ctk.CTkFrame(card, fg_color="transparent")
-        info.pack(side="left", fill="both", expand=True, padx=8, pady=10)
-        ctk.CTkLabel(info, text=hit["title"], font=("Segoe UI", 13, "bold"),
-                     text_color=TEXT, anchor="w").pack(anchor="w")
-        dl = hit.get("downloads", 0)
-        dl_str = f"{dl/1000:.1f}K" if dl >= 1000 else str(dl)
-        src_badge = "🟣" if hit["source"] == "modrinth" else "🟠"
-        ctk.CTkLabel(info,
-                     text=f"{src_badge} {hit['source']}  ·  by {hit['author']}  ·  ⬇ {dl_str}",
-                     font=("Segoe UI", 10), text_color=TEXT_DIM, anchor="w").pack(anchor="w")
-        desc = (hit.get("description") or "")[:120]
-        ctk.CTkLabel(info, text=desc, font=("Segoe UI", 10), text_color=TEXT_DIM,
-                     anchor="w", justify="left", wraplength=600).pack(anchor="w", pady=(2, 0))
-
-        installed = self._is_installed(hit["project_id"], hit["source"])
-        btn_color = SUCCESS if installed else (
-            CF_ORANGE if hit["source"] == "curseforge" else ACCENT)
-        btn_hover = SUCCESS if installed else (
-            "#d9532a" if hit["source"] == "curseforge" else ACCENT_HOVER)
-        ctk.CTkButton(card, text="✓ Установлен" if installed else "⬇ Установить",
-                      width=140, height=38, fg_color=btn_color, hover_color=btn_hover,
-                      command=lambda h=hit: self._install(h)).pack(side="right", padx=12)
-
-    def _is_installed(self, pid, source):
-        for key in ("mods", "resourcepacks"):
-            for item in self.modpack.get(key, []):
-                if item.get("project_id") == pid and item.get("source") == source:
-                    return True
-        return False
-
-    def _install(self, hit):
-        if self._is_installed(hit["project_id"], hit["source"]): return
-        source = hit["source"]
-        pt = hit.get("project_type", "mod")
-        key = "resourcepacks" if pt == "resourcepack" else "mods"
-
-        def worker():
-            try:
-                if source == "modrinth":
-                    versions = self.modrinth.get_versions(
-                        hit["project_id"], self.modpack["mc_version"],
-                        self.modpack["loader"] if pt == "mod" else None)
-                    if not versions:
-                        self.after(0, lambda: messagebox.showwarning(
-                            "Нет версии", f"Нет подходящей версии для "
-                            f"{self.modpack['mc_version']}/{self.modpack['loader']}"))
-                        return
-                    v = versions[0]; fi = v["files"][0]
-                    fname = fi["filename"]; url = fi["url"]; version_id = v["id"]
-                    project_id = hit["project_id"]
-                else:
-                    files = self.curseforge.get_files(
-                        hit["project_id"], self.modpack["mc_version"],
-                        self.modpack["loader"] if pt == "mod" else None)
-                    if not files:
-                        self.after(0, lambda: messagebox.showwarning(
-                            "Нет версии", f"Нет подходящей версии для "
-                            f"{self.modpack['mc_version']}/{self.modpack['loader']}"))
-                        return
-                    f = files[0]
-                    if not f.get("downloadUrl"):
-                        msg = (
-                            f"Автор мода «{hit['title']}» запретил стороннюю загрузку.\n"
-                            "Скачайте его вручную со страницы CurseForge и положите в папку модов."
-                        )
-                        self.after(0, lambda m=msg, u=hit.get("web_url", ""): self._ask_manual(m, u))
-                        return
-                    fname = f["fileName"]; url = f["downloadUrl"]; version_id = str(f["id"])
-                    project_id = hit["project_id"]
-
-                mp_dir = get_modpack_dir(self.modpack["name"])
-                target = mp_dir / "game" / key
-                target.mkdir(parents=True, exist_ok=True)
-                dest = target / fname
-                r = requests.get(url, timeout=120, stream=True); r.raise_for_status()
-                with open(dest, "wb") as fh:
-                    for chunk in r.iter_content(65536): fh.write(chunk)
-
-                entry = {
-                    "name": hit["title"], "source": source,
-                    "project_id": project_id, "version_id": version_id,
-                    "filename": fname, "download_url": url,
-                    "icon_url": hit.get("icon_url"),
-                }
-                self.modpack.setdefault(key, []).append(entry)
-                mps = load_modpacks()
-                for i, mp in enumerate(mps):
-                    if mp["name"] == self.modpack["name"]:
-                        mps[i] = self.modpack; break
-                save_modpacks(mps)
-                self.after(0, self._show_results)
-                if self.on_change: self.on_change()
-            except Exception as e:
-                self.after(0, lambda msg=str(e): messagebox.showerror("Ошибка установки", msg))
-
-        threading.Thread(target=worker, daemon=True).start()
-
-    def _ask_manual(self, msg, url):
-        dlg = ctk.CTkToplevel(self); dlg.title("Ручная загрузка")
-        dlg.geometry("560x300"); dlg.configure(fg_color=BG); dlg.grab_set()
-        ctk.CTkLabel(dlg, text="⚠ Автор запретил прямую загрузку",
-                     font=("Segoe UI", 15, "bold"), text_color=DANGER).pack(pady=(20, 10))
-        ctk.CTkLabel(dlg, text=msg, font=("Segoe UI", 11), text_color=TEXT,
-                     wraplength=500, justify="left").pack(padx=20, pady=10)
-        if url:
-            ctk.CTkButton(dlg, text="🔗 Открыть страницу мода на CurseForge",
-                          width=440, height=44, fg_color=CF_ORANGE, hover_color="#d9532a",
-                          command=lambda: webbrowser.open(url)).pack(pady=10)
-        ctk.CTkLabel(dlg,
-                     text=f"Скачанный .jar положите в:\n{get_modpack_dir(self.modpack['name'])}/game/mods/",
-                     font=("Consolas", 10), text_color=TEXT_DIM,
-                     justify="left").pack(pady=10)
-
-# ---------- Главное окно ----------
-class RD5Launcher(ctk.CTk):
-    def __init__(self):
-        super().__init__()
-        self.title("RD5 Launcher")
-        self.geometry("1080x760"); self.minsize(1000, 680)
-        self.settings = load_settings()
-        self.configure(fg_color=BG)
-        self.acc_mgr = AccountManager()
-        self.modpacks = load_modpacks()
-        self.selected_modpack = ctk.StringVar(value="— выберите сборку —")
-        self._build_ui()
-        self._refresh_accounts_ui()
-        self._refresh_modpacks_ui()
-        self._refresh_console_ui()
-        self._refresh_others_ui()
-
-    def _build_ui(self):
-        top = ctk.CTkFrame(self, height=64, corner_radius=0, fg_color=PANEL)
-        top.pack(fill="x"); top.pack_propagate(False)
-        ctk.CTkLabel(top, text="◆ RD5 LAUNCHER", font=("Segoe UI", 20, "bold"),
-                     text_color=ACCENT).pack(side="left", padx=24)
-        self.acc_label = ctk.CTkLabel(top, text="Аккаунт: не выбран",
-                                      font=("Segoe UI", 12), text_color=TEXT_DIM)
-        self.acc_label.pack(side="right", padx=24)
-        self.tabs = ctk.CTkTabview(self, fg_color=BG,
-                                    segmented_button_selected_color=ACCENT,
-                                    segmented_button_selected_hover_color=ACCENT_HOVER)
-        self.tabs.pack(fill="both", expand=True, padx=14, pady=14)
-        self.t_play = self.tabs.add("🎮 Играть")
-        self.t_acc = self.tabs.add("👤 Аккаунты")
-        self.t_mp = self.tabs.add("📦 Сборки")
-        self.t_other = self.tabs.add("🎯 Другие игры")
-        self.t_console = self.tabs.add("🖥 Консоль")
-        self.t_settings = self.tabs.add("⚙ Настройки")
-        self._build_play(); self._build_accounts(); self._build_modpacks()
-        self._build_others(); self._build_console(); self._build_settings()
-
-    def _build_play(self):
-        f = self.t_play
-        card = ctk.CTkFrame(f, fg_color=CARD, corner_radius=14)
-        card.pack(fill="x", padx=20, pady=20)
-        ctk.CTkLabel(card, text="Запуск Minecraft", font=("Segoe UI", 16, "bold"),
-                     text_color=TEXT).pack(pady=(18, 4))
-        ctk.CTkLabel(card, text="Игра доступна только через сборку, созданную в этом лаунчере",
-                     font=("Segoe UI", 11), text_color=TEXT_DIM).pack(pady=(0, 16))
-        row = ctk.CTkFrame(card, fg_color="transparent")
-        row.pack(pady=(0, 20), padx=30, fill="x")
-        self.mp_sel = ctk.CTkComboBox(row, variable=self.selected_modpack,
-                                       values=["— выберите сборку —"], width=420,
-                                       height=44, state="readonly", font=("Segoe UI", 13))
-        self.mp_sel.pack(side="left", padx=(0, 14))
-        ctk.CTkButton(row, text="▶  ИГРАТЬ", command=self.play, height=46, width=200,
-                      font=("Segoe UI", 14, "bold"), fg_color=ACCENT,
-                      hover_color=ACCENT_HOVER).pack(side="right")
-        self.log_box = ctk.CTkTextbox(f, fg_color=BG, text_color=TEXT,
-                                       font=("Consolas", 11), corner_radius=12)
-        self.log_box.pack(fill="both", expand=True, padx=20, pady=(0, 20))
-        self.log_box.configure(state="disabled")
-
-    def _build_accounts(self):
-        f = self.t_acc
-        br = ctk.CTkFrame(f, fg_color="transparent"); br.pack(fill="x", padx=20, pady=16)
-        ctk.CTkButton(br, text="+ Локальный", command=self._add_offline,
-                      fg_color=CARD, hover_color=CARD_HOVER).pack(side="left", padx=4)
-        ctk.CTkButton(br, text="+ Microsoft", command=self._add_ms,
-                      fg_color="#0078d4", hover_color="#006cbe").pack(side="left", padx=4)
-        ctk.CTkButton(br, text="+ Ely.by", command=self._add_ely,
-                      fg_color=ACCENT, hover_color=ACCENT_HOVER).pack(side="left", padx=4)
-        self.accs_frame = ctk.CTkScrollableFrame(f, fg_color=BG, corner_radius=12)
-        self.accs_frame.pack(fill="both", expand=True, padx=20, pady=(0, 20))
-
-    def _build_modpacks(self):
-        f = self.t_mp
-        br = ctk.CTkFrame(f, fg_color="transparent"); br.pack(fill="x", padx=20, pady=16)
-        ctk.CTkButton(br, text="+ Создать сборку", command=self._create_mp,
-                      fg_color=ACCENT, hover_color=ACCENT_HOVER).pack(side="left", padx=4)
-        ctk.CTkButton(br, text="🔄 Обновить", command=self._refresh_modpacks_ui,
-                      fg_color=CARD, hover_color=CARD_HOVER).pack(side="left", padx=4)
-        self.mps_frame = ctk.CTkScrollableFrame(f, fg_color=BG, corner_radius=12)
-        self.mps_frame.pack(fill="both", expand=True, padx=20, pady=(0, 20))
-
-    def _build_others(self):
-        f = self.t_other
-        ctk.CTkLabel(f, text="🎯 Другие игровые платформы", font=("Segoe UI", 16, "bold"),
-                     text_color=TEXT).pack(pady=(20, 6))
-        ctk.CTkLabel(f, text="Открывайте Steam и Epic Games прямо из лаунчера",
-                     font=("Segoe UI", 11), text_color=TEXT_DIM).pack(pady=(0, 16))
-        self.others_frame = ctk.CTkScrollableFrame(f, fg_color=BG, corner_radius=12)
-        self.others_frame.pack(fill="both", expand=True, padx=20, pady=(0, 20))
-
-    def _refresh_others_ui(self):
-        for w in self.others_frame.winfo_children(): w.destroy()
-        sp = find_steam_path()
-        steam_card = ctk.CTkFrame(self.others_frame, fg_color=CARD, corner_radius=14)
-        steam_card.pack(fill="x", pady=8, padx=4)
-        head = ctk.CTkFrame(steam_card, fg_color="transparent")
-        head.pack(fill="x", padx=20, pady=(16, 8))
-        ctk.CTkLabel(head, text="🎮 Steam", font=("Segoe UI", 18, "bold"),
-                     text_color="#66c0f4").pack(side="left")
-        ctk.CTkLabel(head, text="✓ Найден" if sp else "✗ Не найден",
-                     font=("Segoe UI", 11, "bold"),
-                     text_color=SUCCESS if sp else DANGER).pack(side="left", padx=14)
-        if sp: ctk.CTkLabel(head, text=str(sp), font=("Consolas", 10),
-                            text_color=TEXT_DIM).pack(side="left", padx=8)
-
-        libs = get_steam_library_folders(sp) if sp else []
-        if libs:
-            ctk.CTkLabel(head, text=f"  ·  библиотек: {len(libs)}",
-                         font=("Segoe UI", 10), text_color=TEXT_DIM).pack(side="left", padx=6)
-
-        btn_row = ctk.CTkFrame(steam_card, fg_color="transparent")
-        btn_row.pack(fill="x", padx=20, pady=(0, 12))
-        ctk.CTkButton(btn_row, text="▶ Открыть Steam", width=180, height=40,
-                      fg_color="#1b2838", hover_color="#2a475e",
-                      command=self._open_steam).pack(side="left", padx=4)
-        ctk.CTkButton(btn_row, text="🔑 Войти в Steam", width=180, height=40,
-                      fg_color="#66c0f4", hover_color="#4aa6dd", text_color="#000000",
-                      command=self._login_steam).pack(side="left", padx=4)
-        ctk.CTkButton(btn_row, text="🔄 Обновить список игр", width=200, height=40,
-                      fg_color=CARD_HOVER, hover_color="#3a3a5a",
-                      command=self._refresh_others_ui).pack(side="left", padx=4)
-
-        games = get_steam_games() if sp else []
-        ctk.CTkLabel(steam_card, text=f"Установленных игр: {len(games)}",
-                     font=("Segoe UI", 11), text_color=TEXT_DIM).pack(anchor="w", padx=20, pady=(4, 4))
-        if games:
-            g_list = ctk.CTkScrollableFrame(steam_card, fg_color=BG, corner_radius=8, height=200)
-            g_list.pack(fill="x", padx=20, pady=(0, 16))
-            for g in games[:80]:
-                row = ctk.CTkFrame(g_list, fg_color="transparent", height=32)
-                row.pack(fill="x", pady=2, padx=4); row.pack_propagate(False)
-                ctk.CTkLabel(row, text=g["name"], font=("Segoe UI", 11),
-                             text_color=TEXT, anchor="w").pack(side="left", padx=8)
-                ctk.CTkButton(row, text="▶ Играть", width=90, height=26,
-                              font=("Segoe UI", 10),
-                              fg_color=ACCENT, hover_color=ACCENT_HOVER,
-                              command=lambda a=g["appid"]: self._launch_steam_game(a)
-                              ).pack(side="right", padx=4)
-        elif sp:
-            ctk.CTkLabel(steam_card,
-                         text="Игры не найдены. Проверьте, что игры установлены и libraryfolders.vdf доступен.",
-                         font=("Segoe UI", 10), text_color=TEXT_DIM).pack(padx=20, pady=8)
-
-        ep = find_epic_launcher()
-        epic_card = ctk.CTkFrame(self.others_frame, fg_color=CARD, corner_radius=14)
-        epic_card.pack(fill="x", pady=8, padx=4)
-        ehead = ctk.CTkFrame(epic_card, fg_color="transparent")
-        ehead.pack(fill="x", padx=20, pady=(16, 8))
-        ctk.CTkLabel(ehead, text="🎯 Epic Games", font=("Segoe UI", 18, "bold"),
-                     text_color="#ffffff").pack(side="left")
-        ctk.CTkLabel(ehead, text="✓ Найден" if ep else "✗ Не найден",
-                     font=("Segoe UI", 11, "bold"),
-                     text_color=SUCCESS if ep else DANGER).pack(side="left", padx=14)
-        ebtn = ctk.CTkFrame(epic_card, fg_color="transparent")
-        ebtn.pack(fill="x", padx=20, pady=(0, 16))
-        ctk.CTkButton(ebtn, text="▶ Открыть Epic Games", width=200, height=40,
-                      fg_color="#2a2a3a", hover_color="#3a3a5a",
-                      command=self._open_epic).pack(side="left", padx=4)
-        ctk.CTkButton(ebtn, text="🔑 Войти в Epic", width=180, height=40,
-                      fg_color="#ffffff", hover_color="#e0e0e0", text_color="#000000",
-                      command=self._login_epic).pack(side="left", padx=4)
-
-    def _open_steam(self):
-        if open_steam(): self._log("Steam запущен")
-        else: messagebox.showinfo("Steam", "Steam не найден.")
-    def _open_epic(self):
-        if open_epic(): self._log("Epic Games запущен")
-        else: messagebox.showinfo("Epic", "Epic Games Launcher не найден.")
-    def _login_steam(self):
-        webbrowser.open("https://steamcommunity.com/login/home/")
-        self._log("Открыта страница входа Steam")
-    def _login_epic(self):
-        webbrowser.open("https://www.epicgames.com/id/login")
-        self._log("Открыта страница входа Epic")
-    def _launch_steam_game(self, appid):
-        try:
-            if sys.platform.startswith("win"): os.startfile(f"steam://rungameid/{appid}")
-            else: subprocess.Popen(["steam", f"steam://rungameid/{appid}"])
-            self._log(f"Запуск игры {appid}...")
-        except Exception as e: messagebox.showerror("Steam", f"Не удалось: {e}")
-
-    def _build_console(self):
-        f = self.t_console
-        br = ctk.CTkFrame(f, fg_color="transparent"); br.pack(fill="x", padx=20, pady=16)
-        ctk.CTkButton(br, text="🗑 Очистить", command=self._clear_console,
-                      fg_color=CARD, hover_color=CARD_HOVER, width=140).pack(side="left", padx=4)
-        ctk.CTkButton(br, text="💾 Экспорт", command=self._export_console,
-                      fg_color=CARD, hover_color=CARD_HOVER, width=140).pack(side="left", padx=4)
-        ctk.CTkLabel(br, text="Тема консоли меняется в ⚙ Настройках",
-                     font=("Segoe UI", 10), text_color=TEXT_DIM).pack(side="left", padx=14)
-        self.console_box = ctk.CTkTextbox(f, corner_radius=12, font=("Consolas", 11))
-        self.console_box.pack(fill="both", expand=True, padx=20, pady=(0, 20))
-        self.console_box.configure(state="disabled")
-
-    def _refresh_console_ui(self):
-        theme = self.settings.get("console_theme", "Dark")
-        tc = CONSOLE_THEMES.get(theme, CONSOLE_THEMES["Dark"])
-        size = self.settings.get("console_font_size", 11)
-        self.console_box.configure(fg_color=tc["bg"], text_color=tc["fg"],
-                                    font=("Consolas", size))
-
-    def _clear_console(self):
-        self.console_box.configure(state="normal")
-        self.console_box.delete("1.0", "end")
-        self.console_box.configure(state="disabled")
-
-    def _export_console(self):
-        try:
-            text = self.console_box.get("1.0", "end")
-            p = DATA_DIR / "console_log.txt"
-            p.write_text(text, encoding="utf-8")
-            messagebox.showinfo("Экспорт", f"Лог сохранён:\n{p}")
-        except Exception as e: messagebox.showerror("Экспорт", str(e))
-
-    def _build_settings(self):
-        f = self.t_settings
-        ctk.CTkLabel(f, text="⚙ Настройки лаунчера", font=("Segoe UI", 16, "bold"),
-                     text_color=TEXT).pack(pady=(20, 6))
-        ctk.CTkLabel(f, text="Изменения применяются сразу и сохраняются автоматически",
-                     font=("Segoe UI", 11), text_color=TEXT_DIM).pack(pady=(0, 20))
-        sf = ctk.CTkScrollableFrame(f, fg_color=BG, corner_radius=12)
-        sf.pack(fill="both", expand=True, padx=20, pady=(0, 20))
-
-        card1 = ctk.CTkFrame(sf, fg_color=CARD, corner_radius=14)
-        card1.pack(fill="x", pady=8, padx=4)
-        ctk.CTkLabel(card1, text="🖥 Тема консоли", font=("Segoe UI", 13, "bold"),
-                     text_color=TEXT).pack(anchor="w", padx=20, pady=(14, 8))
-        row1 = ctk.CTkFrame(card1, fg_color="transparent")
-        row1.pack(fill="x", padx=20, pady=(0, 14))
-        self.theme_var = ctk.StringVar(value=self.settings.get("console_theme", "Dark"))
-        ctk.CTkOptionMenu(row1, variable=self.theme_var,
-                          values=list(CONSOLE_THEMES.keys()), width=200,
-                          command=self._on_theme_change).pack(side="left")
-        ctk.CTkLabel(row1, text="  Цвета консоли",
-                     font=("Segoe UI", 10), text_color=TEXT_DIM).pack(side="left", padx=10)
-
-        card2 = ctk.CTkFrame(sf, fg_color=CARD, corner_radius=14)
-        card2.pack(fill="x", pady=8, padx=4)
-        ctk.CTkLabel(card2, text="🔤 Размер шрифта консоли", font=("Segoe UI", 13, "bold"),
-                     text_color=TEXT).pack(anchor="w", padx=20, pady=(14, 8))
-        row2 = ctk.CTkFrame(card2, fg_color="transparent")
-        row2.pack(fill="x", padx=20, pady=(0, 14))
-        self.fsize_var = ctk.IntVar(value=self.settings.get("console_font_size", 11))
-        ctk.CTkSlider(row2, from_=9, to=18, number_of_steps=9,
-                      variable=self.fsize_var,
-                      command=lambda v: self._on_fsize_change(int(v))
-                      ).pack(side="left", fill="x", expand=True)
-        ctk.CTkLabel(row2, text=str(self.settings.get("console_font_size", 11)),
-                     font=("Consolas", 12), width=40,
-                     text_color=TEXT).pack(side="left", padx=10)
-
-        card_cf = ctk.CTkFrame(sf, fg_color=CARD, corner_radius=14)
-        card_cf.pack(fill="x", pady=8, padx=4)
-        ctk.CTkLabel(card_cf, text="🔥 CurseForge API Key",
-                     font=("Segoe UI", 13, "bold"),
-                     text_color=CF_ORANGE).pack(anchor="w", padx=20, pady=(14, 4))
-        ctk.CTkLabel(card_cf,
-                     text="Бесплатный ключ с console.curseforge.com — без него вкладка CurseForge в браузере модов не работает",
-                     font=("Segoe UI", 10), text_color=TEXT_DIM,
-                     wraplength=800, justify="left").pack(anchor="w", padx=20, pady=(0, 10))
-        row_cf = ctk.CTkFrame(card_cf, fg_color="transparent")
-        row_cf.pack(fill="x", padx=20, pady=(0, 14))
-        self.cf_key_var = ctk.StringVar(value=self.settings.get("curseforge_api_key", ""))
-        ctk.CTkEntry(row_cf, textvariable=self.cf_key_var,
-                     placeholder_text="$2a$10$... ваш ключ CurseForge",
-                     width=500, height=38).pack(side="left", padx=(0, 8))
-        ctk.CTkButton(row_cf, text="💾 Сохранить", width=120, height=38,
-                      fg_color=ACCENT, hover_color=ACCENT_HOVER,
-                      command=self._save_cf_key).pack(side="left", padx=4)
-        ctk.CTkButton(row_cf, text="🔗 Получить ключ", width=160, height=38,
-                      fg_color=CF_ORANGE, hover_color="#d9532a",
-                      command=lambda: webbrowser.open("https://console.curseforge.com/")
-                      ).pack(side="left", padx=4)
-
-        card4 = ctk.CTkFrame(sf, fg_color=CARD, corner_radius=14)
-        card4.pack(fill="x", pady=8, padx=4)
-        ctk.CTkLabel(card4, text="☕ Путь к Java", font=("Segoe UI", 13, "bold"),
-                     text_color=TEXT).pack(anchor="w", padx=20, pady=(14, 8))
-        ctk.CTkLabel(card4, text="Оставьте пустым для автопоиска",
-                     font=("Segoe UI", 10), text_color=TEXT_DIM).pack(anchor="w", padx=20)
-        row4 = ctk.CTkFrame(card4, fg_color="transparent")
-        row4.pack(fill="x", padx=20, pady=(8, 14))
-        self.java_var = ctk.StringVar(value=self.settings.get("java_path", ""))
-        ctk.CTkEntry(row4, textvariable=self.java_var,
-                     placeholder_text="C:\\Program Files\\Java\\jdk-21\\bin\\java.exe",
-                     width=480, height=38).pack(side="left", padx=(0, 8))
-        ctk.CTkButton(row4, text="💾 Сохранить", width=120, height=38,
-                      fg_color=ACCENT, hover_color=ACCENT_HOVER,
-                      command=self._save_java).pack(side="left")
-
-        card5 = ctk.CTkFrame(sf, fg_color=CARD, corner_radius=14)
-        card5.pack(fill="x", pady=8, padx=4)
-        ctk.CTkLabel(card5, text="ℹ RD5 Launcher v3.4",
-                     font=("Segoe UI", 13, "bold"), text_color=TEXT).pack(anchor="w", padx=20, pady=(14, 4))
-        ctk.CTkLabel(card5, text=f"Данные: {DATA_DIR}",
-                     font=("Consolas", 10), text_color=TEXT_DIM).pack(anchor="w", padx=20, pady=(0, 14))
-
-    def _on_theme_change(self, value):
-        self.settings["console_theme"] = value
-        save_settings(self.settings)
-        self._refresh_console_ui()
-        self._log(f"Тема консоли: {value}")
-
-    def _on_fsize_change(self, value):
-        self.settings["console_font_size"] = value
-        save_settings(self.settings)
-        self._refresh_console_ui()
-
-    def _save_cf_key(self):
-        key = self.cf_key_var.get().strip()
-        self.settings["curseforge_api_key"] = key
-        save_settings(self.settings)
-        if key: self._log("CurseForge API Key сохранён")
-        else: self._log("CurseForge API Key очищен")
-
-    def _save_java(self):
-        self.settings["java_path"] = self.java_var.get().strip()
-        save_settings(self.settings)
-        self._log(f"Java path: {self.settings['java_path'] or 'автопоиск'}")
-
-    def _refresh_accounts_ui(self):
-        for w in self.accs_frame.winfo_children(): w.destroy()
-        if not self.acc_mgr.accounts:
-            ctk.CTkLabel(self.accs_frame, text="Аккаунтов нет. Добавьте первый.",
-                         text_color=TEXT_DIM, font=("Segoe UI", 13)).pack(pady=50)
-            return
-        for i, acc in enumerate(self.acc_mgr.accounts):
-            selected = (i == self.acc_mgr.current_index)
-            card = ctk.CTkFrame(self.accs_frame,
-                                 fg_color=CARD_HOVER if selected else CARD, corner_radius=12)
-            card.pack(fill="x", pady=6, padx=4)
-            info = ctk.CTkFrame(card, fg_color="transparent")
-            info.pack(side="left", padx=16, pady=12)
-            ctk.CTkLabel(info, text=acc.label, font=("Segoe UI", 13, "bold"),
-                         text_color=TEXT, anchor="w").pack(anchor="w")
-            uid_short = acc.uuid[:22] + "…" if acc.uuid else "—"
-            ctk.CTkLabel(info, text=f"UUID: {uid_short}",
-                         font=("Consolas", 10), text_color=TEXT_DIM, anchor="w").pack(anchor="w")
-            if selected:
-                ctk.CTkLabel(card, text="✓ Активен", font=("Segoe UI", 11, "bold"),
-                             text_color=SUCCESS).pack(side="right", padx=10)
-            else:
-                ctk.CTkButton(card, text="Выбрать", width=100,
-                              command=lambda idx=i: self._select_acc(idx)).pack(side="right", padx=8)
-            ctk.CTkButton(card, text="✕", width=40, fg_color="#5a1a1a", hover_color="#7a2020",
-                          command=lambda idx=i: self._del_acc(idx)).pack(side="right", padx=4)
-        self._update_acc_label()
-
-    def _update_acc_label(self):
-        acc = self.acc_mgr.current()
-        self.acc_label.configure(text=f"Аккаунт: {acc.label}" if acc else "Аккаунт: не выбран")
-
-    def _select_acc(self, i): self.acc_mgr.set_current(i); self._refresh_accounts_ui()
-    def _del_acc(self, i): self.acc_mgr.remove(i); self._refresh_accounts_ui()
-
-    def _add_offline(self):
-        name = simpledialog.askstring("Локальный аккаунт", "Введите ник (1–16 символов):", parent=self)
-        if not name or not (1 <= len(name) <= 16): return
-        if any(c in name for c in " \t\n/\\"):
-            messagebox.showwarning("Ник", "Без пробелов и слэшей."); return
-        self.acc_mgr.add(Account.new_offline(name)); self._refresh_accounts_ui()
-
-    def _add_ms(self):
-        self._log("Вход через Microsoft...")
-        acc = Account({"type": "microsoft"})
-        auth = MicrosoftAuth(acc)
-        def worker():
-            try:
-                auth.device_flow(self._log)
-                self.acc_mgr.add(acc)
-                self.after(0, self._refresh_accounts_ui)
-                self._log(f"Вход выполнен: {acc.username}")
-            except Exception as e:
-                self._log(f"Ошибка MS: {e}")
-        threading.Thread(target=worker, daemon=True).start()
-
-    def _add_ely(self):
-        dlg = ctk.CTkToplevel(self); dlg.title("Ely.by")
-        dlg.geometry("400x320"); dlg.configure(fg_color=BG); dlg.grab_set()
-        ctk.CTkLabel(dlg, text="Вход в Ely.by", font=("Segoe UI", 18, "bold"),
-                     text_color=TEXT).pack(pady=(24, 16))
-        eu = ctk.CTkEntry(dlg, placeholder_text="Ник или e-mail", width=320, height=40)
-        eu.pack(pady=8)
-        ep = ctk.CTkEntry(dlg, placeholder_text="Пароль", show="•", width=320, height=40)
-        ep.pack(pady=8)
-        def go():
-            u, p = eu.get().strip(), ep.get().strip()
-            if not u or not p:
-                messagebox.showwarning("Ely.by", "Введите данные."); return
-            dlg.destroy()
-            acc = Account({"type": "elyby"})
-            auth = ElyByAuth(acc)
-            def worker():
-                try:
-                    auth.login(u, p, self._log)
-                    self.acc_mgr.add(acc)
-                    self.after(0, self._refresh_accounts_ui)
-                    self._log(f"Ely.by: {acc.username}")
-                except Exception as e:
-                    self._log(f"Ely.by ошибка: {e}")
-            threading.Thread(target=worker, daemon=True).start()
-        ctk.CTkButton(dlg, text="Войти", command=go, width=320, height=42,
-                      fg_color=ACCENT, hover_color=ACCENT_HOVER,
-                      font=("Segoe UI", 13, "bold")).pack(pady=16)
-
-    def _refresh_modpacks_ui(self):
-        for w in self.mps_frame.winfo_children(): w.destroy()
-        self.modpacks = load_modpacks()
-        if not self.modpacks:
-            ctk.CTkLabel(self.mps_frame,
-                         text="Сборок нет.\nНажмите «+ Создать сборку» — выберите версию и моды.",
-                         text_color=TEXT_DIM, font=("Segoe UI", 13)).pack(pady=60)
-        else:
-            for i, mp in enumerate(self.modpacks): self._mp_card(i, mp)
-        names = [mp["name"] for mp in self.modpacks] or ["— выберите сборку —"]
-        self.mp_sel.configure(values=names)
-        if names and self.selected_modpack.get() not in names:
-            self.selected_modpack.set(names[0])
-
-    def _mp_card(self, idx, mp):
-        card = ctk.CTkFrame(self.mps_frame, fg_color=CARD, corner_radius=12)
-        card.pack(fill="x", pady=6, padx=4)
-        info = ctk.CTkFrame(card, fg_color="transparent")
-        info.pack(side="left", padx=16, pady=14, fill="both", expand=True)
-        ctk.CTkLabel(info, text=mp["name"], font=("Segoe UI", 14, "bold"),
-                     text_color=TEXT, anchor="w").pack(anchor="w")
-        mc = len(mp.get("mods", [])); rc = len(mp.get("resourcepacks", []))
-        ctk.CTkLabel(info,
-            text=f"MC {mp['mc_version']}  ·  {mp['loader']}  ·  {mc} модов  ·  {rc} ресурспаков",
-            font=("Segoe UI", 11), text_color=TEXT_DIM, anchor="w").pack(anchor="w")
-        btns = ctk.CTkFrame(card, fg_color="transparent"); btns.pack(side="right", padx=12)
-        ctk.CTkButton(btns, text="📦 Моды и ресурспаки", width=180,
-                      command=lambda: self._open_browser(idx)).pack(side="left", padx=4)
-        ctk.CTkButton(btns, text="✕", width=40, fg_color="#5a1a1a", hover_color="#7a2020",
-                      command=lambda: self._del_mp(idx)).pack(side="left", padx=4)
-
-    def _create_mp(self):
-        dlg = ctk.CTkToplevel(self); dlg.title("Новая сборка")
-        dlg.geometry("460x440"); dlg.configure(fg_color=BG); dlg.grab_set()
-        ctk.CTkLabel(dlg, text="Создание сборки", font=("Segoe UI", 18, "bold"),
-                     text_color=TEXT).pack(pady=(24, 16))
-        ctk.CTkLabel(dlg, text="Название", text_color=TEXT_DIM).pack(anchor="w", padx=30)
-        e_name = ctk.CTkEntry(dlg, width=400, height=40, placeholder_text="Моя сборка")
-        e_name.pack(pady=(4, 12))
-        ctk.CTkLabel(dlg, text="Версия Minecraft", text_color=TEXT_DIM).pack(anchor="w", padx=30)
-        e_mc = ctk.CTkEntry(dlg, width=400, height=40, placeholder_text="1.21.4")
-        e_mc.pack(pady=(4, 12))
-        ctk.CTkLabel(dlg, text="Загрузчик", text_color=TEXT_DIM).pack(anchor="w", padx=30)
-        lv = ctk.StringVar(value="fabric")
-        ctk.CTkOptionMenu(dlg, variable=lv, values=["fabric"], width=400,
-                          height=40).pack(pady=(4, 24))
-        def go():
-            name = e_name.get().strip(); mc = e_mc.get().strip(); loader = lv.get()
-            if not name or not mc:
-                messagebox.showwarning("Сборка", "Заполните все поля."); return
-            if any(x["name"] == name for x in self.modpacks):
-                messagebox.showwarning("Сборка", "Название занято."); return
-            mp = {"name": name, "mc_version": mc, "loader": loader,
-                  "mods": [], "resourcepacks": []}
-            self.modpacks.append(mp); save_modpacks(self.modpacks)
-            dlg.destroy(); self._refresh_modpacks_ui()
-            self._open_browser(len(self.modpacks) - 1)
-        ctk.CTkButton(dlg, text="Создать и выбрать моды", command=go,
-                      fg_color=ACCENT, hover_color=ACCENT_HOVER,
-                      width=400, height=46, font=("Segoe UI", 13, "bold")).pack()
-
-    def _open_browser(self, idx):
-        if 0 <= idx < len(self.modpacks):
-            ModBrowser(self, self.modpacks[idx],
-                       cf_api_key=self.settings.get("curseforge_api_key", ""),
-                       on_change=self._refresh_modpacks_ui)
-
-    def _del_mp(self, idx):
-        if 0 <= idx < len(self.modpacks):
-            mp = self.modpacks[idx]
-            if messagebox.askyesno("Удалить", f"Удалить сборку «{mp['name']}»?"):
-                self.modpacks.pop(idx); save_modpacks(self.modpacks)
-                self._refresh_modpacks_ui()
-
-    def _log(self, msg):
-        def do():
-            self.log_box.configure(state="normal")
-            self.log_box.insert("end", str(msg) + "\n")
-            self.log_box.see("end")
-            self.log_box.configure(state="disabled")
-            self.console_box.configure(state="normal")
-            self.console_box.insert("end", str(msg) + "\n")
-            self.console_box.see("end")
-            self.console_box.configure(state="disabled")
-        self.after(0, do)
-
-    def play(self):
-        acc = self.acc_mgr.current()
-        if not acc:
-            messagebox.showwarning("Аккаунт", "Выберите аккаунт во вкладке «Аккаунты»."); return
-        mp_name = self.selected_modpack.get()
-        mp = next((m for m in self.modpacks if m["name"] == mp_name), None)
-        if not mp or mp_name == "— выберите сборку —":
-            messagebox.showwarning("Сборка",
-                "Запуск возможен только через сборку.\n"
-                "Откройте вкладку «Сборки» и создайте её (или выберите существующую).")
-            return
-        def worker():
-            try:
-                mc = mp["mc_version"]
-                self._log(f"Подготовка {mc}...")
-                r = requests.get(MANIFEST_URL, timeout=30); r.raise_for_status()
-                vinfo = next((v for v in r.json()["versions"] if v["id"] == mc), None)
-                if not vinfo:
-                    self._log(f"Версия {mc} не найдена у Mojang"); return
-                r = requests.get(vinfo["url"], timeout=30); r.raise_for_status()
-                _DOWNLOADER.install_version(r.json(), self._log)
-                fabric_vid = None
-                if mp["loader"] == "fabric":
-                    fabric_vid = install_fabric(mc, self._log)
-                launch_vid = fabric_vid or mc
-                merged = load_version(launch_vid)
-                mp_dir = get_modpack_dir(mp["name"]) / "game"
-                mp_dir.mkdir(parents=True, exist_ok=True)
-                self._verify_mods(mp, mp_dir)
-                java = find_java(self.settings)
-                self._log(f"Java: {java}")
-                self._log("Запуск Minecraft...")
-                cmd = build_launch_cmd(merged, acc, mp_dir, java)
-                p = subprocess.Popen(cmd, cwd=str(mp_dir)); p.wait()
-            except Exception as e:
-                self._log(f"Ошибка: {e}")
-        threading.Thread(target=worker, daemon=True).start()
-
-    def _verify_mods(self, mp, game_dir):
-        for key in ("mods", "resourcepacks"):
-            target_dir = game_dir / key
-            target_dir.mkdir(parents=True, exist_ok=True)
-            for item in mp.get(key, []):
-                p = target_dir / item["filename"]
-                if not p.exists() and item.get("download_url"):
-                    self._log(f"Перекачка {item['name']}...")
-                    try:
-                        r = requests.get(item["download_url"], timeout=120, stream=True)
-                        r.raise_for_status()
-                        with open(p, "wb") as f:
-                            for chunk in r.iter_content(65536): f.write(chunk)
-                    except Exception as e:
-                        self._log(f"Не удалось: {item['name']} — {e}")
-
-
-if __name__ == "__main__":
-    app = RD5Launcher()
-    app.mainloop()
-</script>
-
-<!-- ============================================================ -->
-<!-- JAVASCRIPT -->
-<!-- ============================================================ -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
-function showStatus(msg, isError) {
-  const el = document.getElementById("status");
-  el.textContent = msg;
-  el.className = "status" + (isError ? " error" : "");
-}
-
-function getFile(id) {
-  return document.getElementById(id).textContent.replace(/^\n+/, "");
-}
-
-async function downloadZip(btn) {
-  try {
-    if (typeof JSZip === "undefined") {
-      showStatus("JSZip не загружен. Нужен интернет или скачивайте файлы по отдельности.", true);
-      return;
-    }
-    btn.disabled = true;
-    const original = btn.textContent;
-    btn.textContent = "Создание архива...";
-
-    const zip = new JSZip();
-    zip.file("rd5_launcher.py", getFile("rd5_launcher.py"));
-    zip.file("README.md", getFile("README.md"));
-    zip.file("requirements.txt", getFile("requirements.txt"));
-    zip.file("zapysc.bat", getFile("zapysc.bat"));
-
-    const blob = await zip.generateAsync({
-      type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 }
+  const toast = document.getElementById('toast');
+  document.querySelectorAll('.command').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 1500);
     });
+  });
 
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "RD5_Launcher_v3.4.zip";
-    document.body.appendChild(a); a.click(); a.remove();
-    URL.revokeObjectURL(url);
+  const pills = document.querySelectorAll('.theme-pill');
+  const root = document.documentElement;
 
-    showStatus("✓ Архив скачан: RD5_Launcher_v3.4.zip (4 файла)");
-    btn.disabled = false;
-    btn.textContent = original;
-  } catch (e) {
-    showStatus("Ошибка: " + e.message, true);
-    btn.disabled = false;
-    btn.textContent = "⬇  Скачать ZIP";
-  }
-}
-
-function downloadSingle(filename) {
-  try {
-    const content = getFile(filename);
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = filename;
-    document.body.appendChild(a); a.click(); a.remove();
-    URL.revokeObjectURL(url);
-    showStatus("✓ Скачано: " + filename);
-  } catch (e) {
-    showStatus("Ошибка: " + e.message, true);
-  }
-}
-
-function viewCode() {
-  const code = getFile("rd5_launcher.py");
-  const w = window.open("", "_blank");
-  w.document.write(
-    "<!DOCTYPE html><html><head><meta charset='utf-8'><title>rd5_launcher.py</title>" +
-    "<style>body{background:#0f0f17;color:#e0e0f0;font-family:Consolas,monospace;" +
-    "padding:24px;line-height:1.5;font-size:13px;}" +
-    "pre{white-space:pre-wrap;background:#1a1a2e;padding:20px;" +
-    "border-radius:12px;border:1px solid #2a2a45;max-width:1100px;margin:0 auto;}" +
-    "h1{color:#7c3aed;font-family:'Segoe UI',sans-serif;text-align:center;}" +
-    "</style></head><body><h1>rd5_launcher.py (v3.4)</h1><pre>" +
-    code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") +
-    "</pre></body></html>"
-  );
-  w.document.close();
-}
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const theme = pill.dataset.theme;
+      if (theme === 'dark-neon') {
+        root.style.setProperty('--green', '#00ffc8');
+        root.style.setProperty('--border', 'rgba(0, 255, 200, 0.25)');
+      } else {
+        root.style.setProperty('--green', '#00e640');
+        root.style.setProperty('--border', 'rgba(0, 230, 64, 0.25)');
+      }
+    });
+  });
 </script>
 
 </body>
