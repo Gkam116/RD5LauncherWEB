@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>rd5 launcher</title>
 
-<!-- Favicon: встроенная SVG-копия логотипа -->
+<!-- Favicon (встроенный SVG-логотип на случай, если картинка ещё не загрузилась) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='10' fill='%23000'/%3E%3Cg fill='%2300e640' shape-rendering='crispEdges'%3E%3Crect x='16' y='20' width='10' height='30'/%3E%3Crect x='16' y='20' width='20' height='10'/%3E%3Crect x='26' y='30' width='10' height='8'/%3E%3Crect x='46' y='18' width='10' height='32'/%3E%3Crect x='56' y='18' width='16' height='9'/%3E%3Crect x='72' y='27' width='10' height='16'/%3E%3Crect x='56' y='43' width='16' height='9'/%3E%3C/g%3E%3Cg shape-rendering='crispEdges'%3E%3Crect x='60' y='38' width='8' height='6' fill='%23d97706'/%3E%3Crect x='68' y='34' width='6' height='6' fill='%23f59e0b'/%3E%3C/g%3E%3Cg fill='%23c026d3'%3E%3Crect x='10' y='58' width='8' height='26' rx='2'/%3E%3Crect x='10' y='76' width='16' height='8' rx='2'/%3E%3Cpath d='M30 84 L37 58 H43 L50 84 H42 L41 76 H36 L35 84 Z'/%3E%3Crect x='54' y='64' width='8' height='20' rx='2'/%3E%3Crect x='66' y='64' width='8' height='20' rx='2'/%3E%3Crect x='54' y='76' width='20' height='8' rx='2'/%3E%3Crect x='78' y='64' width='8' height='20' rx='2'/%3E%3Crect x='86' y='64' width='8' height='12' rx='2'/%3E%3C/g%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,6 @@
     --green: #00e640;
     --blue: #4da6ff;
     --cyan: #29b6f6;
-    --purple: #c026d3;
     --muted: #888888;
     --border: rgba(0, 230, 64, 0.25);
   }
@@ -57,14 +56,6 @@
   }
 
   /* ===== ЛОГОТИП ===== */
-  .logo-img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: 8px;
-  }
-
   .logo-badge {
     display: inline-flex;
     align-items: center;
@@ -75,11 +66,20 @@
     padding: 6px;
     box-shadow: 0 0 22px rgba(0, 230, 64, 0.25);
     transition: transform 0.25s, box-shadow 0.25s;
+    overflow: hidden;
   }
 
   .logo-badge:hover {
     transform: scale(1.04);
     box-shadow: 0 0 32px rgba(0, 230, 64, 0.45);
+  }
+
+  .logo-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
   }
 
   /* Верхняя панель с логотипом */
@@ -373,7 +373,8 @@
     transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
   }
 
-  .shot-card:hover {
+  .shot-card:hover,
+  .shot-card.active {
     transform: translateY(-4px);
     border-color: var(--green);
     box-shadow: 0 0 24px rgba(0, 230, 64, 0.18);
@@ -457,10 +458,9 @@
 
 <div class="page">
 
-  <!-- Верхняя панель с логотипом -->
+  <!-- Верхняя панель с логотипом (logo.png лежит рядом с index.html) -->
   <div class="topbar">
     <div class="logo-badge">
-      <!-- Если в репозитории лежит logo.png — возьмётся он; иначе встроенный SVG -->
       <img src="logo.png" alt="rd5 launcher logo" class="logo-img"
            onerror="this.outerHTML='<svg viewBox=&quot;0 0 100 100&quot; class=&quot;logo-img&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;><rect width=&quot;100&quot; height=&quot;100&quot; rx=&quot;10&quot; fill=&quot;#000&quot;/><g fill=&quot;#00e640&quot; shape-rendering=&quot;crispEdges&quot;><rect x=&quot;16&quot; y=&quot;20&quot; width=&quot;10&quot; height=&quot;30&quot;/><rect x=&quot;16&quot; y=&quot;20&quot; width=&quot;20&quot; height=&quot;10&quot;/><rect x=&quot;26&quot; y=&quot;30&quot; width=&quot;10&quot; height=&quot;8&quot;/><rect x=&quot;46&quot; y=&quot;18&quot; width=&quot;10&quot; height=&quot;32&quot;/><rect x=&quot;56&quot; y=&quot;18&quot; width=&quot;16&quot; height=&quot;9&quot;/><rect x=&quot;72&quot; y=&quot;27&quot; width=&quot;10&quot; height=&quot;16&quot;/><rect x=&quot;56&quot; y=&quot;43&quot; width=&quot;16&quot; height=&quot;9&quot;/></g><g shape-rendering=&quot;crispEdges&quot;><rect x=&quot;60&quot; y=&quot;38&quot; width=&quot;8&quot; height=&quot;6&quot; fill=&quot;#d97706&quot;/><rect x=&quot;68&quot; y=&quot;34&quot; width=&quot;6&quot; height=&quot;6&quot; fill=&quot;#f59e0b&quot;/></g><g fill=&quot;#c026d3&quot;><rect x=&quot;10&quot; y=&quot;58&quot; width=&quot;8&quot; height=&quot;26&quot; rx=&quot;2&quot;/><rect x=&quot;10&quot; y=&quot;76&quot; width=&quot;16&quot; height=&quot;8&quot; rx=&quot;2&quot;/><path d=&quot;M30 84 L37 58 H43 L50 84 H42 L41 76 H36 L35 84 Z&quot;/><rect x=&quot;54&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;20&quot; rx=&quot;2&quot;/><rect x=&quot;66&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;20&quot; rx=&quot;2&quot;/><rect x=&quot;54&quot; y=&quot;76&quot; width=&quot;20&quot; height=&quot;8&quot; rx=&quot;2&quot;/><rect x=&quot;78&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;20&quot; rx=&quot;2&quot;/><rect x=&quot;86&quot; y=&quot;64&quot; width=&quot;8&quot; height=&quot;12&quot; rx=&quot;2&quot;/></g></svg>'">
     </div>
@@ -520,32 +520,28 @@
 
   </section>
 
-  <!-- ===== ТЕМЫ И СКРИНШОТЫ ===== -->
+  <!-- ===== ТЕМЫ И СКРИНШОТЫ (все картинки в той же папке, что index.html) ===== -->
   <section class="themes-section">
     <div class="section-head">
       <h2>Темы и скриншоты</h2>
       <div class="theme-switcher" id="themeSwitcher">
-        <button class="theme-pill active" data-theme="old-green">Old Green</button>
-        <button class="theme-pill" data-theme="dark-neon">Dark Neon</button>
+        <button class="theme-pill active" data-theme="old-green" data-target="old-green">Old Green</button>
+        <button class="theme-pill" data-theme="dark-neon" data-target="dark-neon">Dark Neon</button>
       </div>
     </div>
 
     <div class="shots-grid">
-      <div class="shot-card">
-        <img src="screenshots/main-screen.png" alt="Главный экран"
-             onerror="this.style.display='none'; this.nextElementSibling.innerHTML='<strong>Главный экран</strong><br>Добавь screenshots/main-screen.png'">
-        <div class="shot-caption"><strong>Главный экран</strong> — интерфейс лаунчера</div>
-      </div>
-
-      <div class="shot-card">
-        <img src="screenshots/old-green.png" alt="Old Green"
-             onerror="this.style.display='none'; this.nextElementSibling.innerHTML='<strong>Old Green</strong><br>Добавь screenshots/old-green.png'">
+      <!-- Old Green -->
+      <div class="shot-card active" data-theme-card="old-green">
+        <img src="old-green.png" alt="Тема Old Green"
+             onerror="this.style.display='none'; this.nextElementSibling.innerHTML='<strong>Old Green</strong><br>Положите файл old-green.png в ту же папку, что index.html'">
         <div class="shot-caption"><strong>Old Green</strong> — зелёная ретро-тема</div>
       </div>
 
-      <div class="shot-card">
-        <img src="screenshots/dark-neon.png" alt="Dark Neon"
-             onerror="this.style.display='none'; this.nextElementSibling.innerHTML='<strong>Dark Neon</strong><br>Добавь screenshots/dark-neon.png'">
+      <!-- Dark Neon -->
+      <div class="shot-card" data-theme-card="dark-neon">
+        <img src="dark-neon.png" alt="Тема Dark Neon"
+             onerror="this.style.display='none'; this.nextElementSibling.innerHTML='<strong>Dark Neon</strong><br>Положите файл dark-neon.png в ту же папку, что index.html'">
         <div class="shot-caption"><strong>Dark Neon</strong> — тёмный неон</div>
       </div>
     </div>
@@ -567,6 +563,7 @@
 <div class="copied-toast" id="toast">Скопировано!</div>
 
 <script>
+  // Копирование команд
   const toast = document.getElementById('toast');
   document.querySelectorAll('.command').forEach(btn => {
     btn.addEventListener('click', async () => {
@@ -587,14 +584,20 @@
     });
   });
 
+  // Переключатель тем: меняет акцент сайта и подсвечивает соответствующий скриншот
   const pills = document.querySelectorAll('.theme-pill');
+  const cards = document.querySelectorAll('.shot-card');
   const root = document.documentElement;
 
   pills.forEach(pill => {
     pill.addEventListener('click', () => {
       pills.forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
+
       const theme = pill.dataset.theme;
+      const target = pill.dataset.target;
+
+      // Акцентные цвета
       if (theme === 'dark-neon') {
         root.style.setProperty('--green', '#00ffc8');
         root.style.setProperty('--border', 'rgba(0, 255, 200, 0.25)');
@@ -602,6 +605,11 @@
         root.style.setProperty('--green', '#00e640');
         root.style.setProperty('--border', 'rgba(0, 230, 64, 0.25)');
       }
+
+      // Подсветка карточки темы
+      cards.forEach(c => {
+        c.classList.toggle('active', c.dataset.themeCard === target);
+      });
     });
   });
 </script>
